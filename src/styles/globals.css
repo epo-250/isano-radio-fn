@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-urban-blue hover:bg-urban-blue-dark text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-urban-blue focus:ring-opacity-50;
+  }
+  
+  .btn-secondary {
+    @apply bg-urban-gold hover:bg-urban-gold-dark text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-urban-gold focus:ring-opacity-50;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-urban-blue text-urban-blue hover:bg-urban-blue hover:text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-urban-blue focus:ring-opacity-50;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1;
+  }
+  
+  .gradient-bg {
+    @apply bg-gradient-to-r from-urban-blue to-urban-blue-dark;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-urban-blue to-urban-gold bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  .backdrop-blur {
+    backdrop-filter: blur(10px);
+  }
+
+  /* Custom Volume Slider Styles */
+  .slider {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    outline: none !important;
+    background: #e5e7eb !important;
+    border-radius: 8px !important;
+    height: 8px !important;
+  }
+
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 20px !important;
+    height: 20px !important;
+    border-radius: 50% !important;
+    background: #2A89C7 !important;
+    cursor: pointer !important;
+    border: 3px solid #ffffff !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  .slider::-moz-range-thumb {
+    width: 20px !important;
+    height: 20px !important;
+    border-radius: 50% !important;
+    background: #2A89C7 !important;
+    cursor: pointer !important;
+    border: 3px solid #ffffff !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  .slider::-webkit-slider-track {
+    background: transparent !important;
+  }
+
+  .slider::-moz-range-track {
+    background: transparent !important;
+  }
+
+  .slider:focus {
+    outline: none !important;
+  }
+} 
+
+.parallelogram {
+  display: inline-block;
+  transform: skew(-20deg);
+  overflow: hidden;
+}
+
+.parallelogram-text {
+  display: inline-block;
+  transform: skew(20deg);
+}

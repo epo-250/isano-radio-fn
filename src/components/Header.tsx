@@ -13,6 +13,7 @@ const Header: React.FC = () => {
 
   const navigation = [
     { name: "Home", href: "/" },
+    { name: "About", href: "/about" },
     { name: "All Shows", href: "/programs" },
     { name: "Team", href: "/team" },
     { name: "Contact Us", href: "/contact" },
@@ -36,7 +37,7 @@ const Header: React.FC = () => {
           <Link href="/" className="flex items-center">
             <Image
               src="/logo.svg"
-              alt="Isano Radio Logo"
+              alt="Urban Radio Logo"
               width={48}
               height={48}
               className="h-12 w-52"
@@ -62,9 +63,9 @@ const Header: React.FC = () => {
           <div className="hidden md:flex items-center">
             <Link
               href="/advertise"
-              className="relative bg-urban-blue hover:bg-urban-blue-dark text-white font-bold text-base px-6 py-3 rounded-3xl transition-colors duration-200 shadow-md hover:shadow-lg overflow-hidden"
+              className="relative bg-[#2A89C7] hover:bg-[#2378B0] text-white font-bold text-base px-6 py-3 rounded-3xl transition-colors duration-200 shadow-md hover:shadow-lg overflow-hidden"
             >
-              <span className="relative z-10">Advertise on Isano</span>
+              <span className="relative z-10">Advertise on Urban</span>
               {/* Decorative yellow element - curved into button at bottom */}
               <div className="absolute -left-12 -bottom-12 w-20 h-20 bg-[#F4BB3D] transform rotate-[20.49deg] rounded-full"></div>
             </Link>

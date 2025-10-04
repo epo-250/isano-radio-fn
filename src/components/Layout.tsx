@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import SEO from "./SEO";
 import Header from "./Header";
 import Footer from "./Footer";
+import { Logo } from "../utils/api";
 import { RadioStationSchema, WebsiteSchema } from "./StructuredData";
 import { ToastProvider } from "./ToastContext";
 import ToastContainer from "./ToastContainer";
@@ -14,6 +15,7 @@ type Props = {
   description?: string;
   url?: string;
   image?: string;
+  logos?: Logo[];
   seoOverride?: {
     title?: string;
     description?: string;
@@ -33,6 +35,7 @@ export default function Layout({
   description,
   url,
   image,
+  logos,
   seoOverride,
 }: Props) {
   // Use page-specific SEO if provided, otherwise use defaults
@@ -49,29 +52,30 @@ export default function Layout({
       
       {/* Structured Data */}
       <RadioStationSchema
-        name="Isano Radio"
-        description="Isano Radio brings you the best in music, news, and community content. Listen live and discover new artists."
-        url="https://isanoradio.com"
-        logo="/icons/isano-radio-logo.png"
+        name="Urban Radio 106.7 FM"
+        description="Rwanda's Original Voice of Urban Culture. Broadcasting 24/7 from Kigali across Rwandan territory, fusing local flavor with global energy for an unmistakably urban media experience."
+        url="https://urbanradiofm.com"
+        logo="/icons/urban-radio-logo.png"
         address={{
-          streetAddress: "123 Radio Street",
-          addressLocality: "Your City",
-          addressRegion: "Your State",
-          postalCode: "12345",
-          addressCountry: "US",
+          streetAddress: "KICUKIRO SONATUBE",
+          addressLocality: "Kigali",
+          addressRegion: "Kigali City",
+          postalCode: "",
+          addressCountry: "Rwanda",
         }}
         contactPoint={{
-          telephone: "+1-555-123-4567",
+          telephone: "+250 788 609 265",
           contactType: "Customer Service",
         }}
         sameAs={[
-          "https://www.facebook.com/isanoradio",
-          "https://twitter.com/isanoradio",
-          "https://www.instagram.com/isanoradio",
-          "https://www.youtube.com/isanoradio"
+          "https://www.facebook.com/profile.php?id=61577873453646",
+          "https://x.com/urbanradio106_7",
+          "https://www.instagram.com/urbanradio106.7",
+          "https://www.youtube.com/@urbanradio106.7fm",
+          "https://www.tiktok.com/@urbanradio106.7"
         ]}
-        broadcastFrequency="FM 98.5"
-        broadcastChannel="98.5 FM"
+        broadcastFrequency="FM 106.7"
+        broadcastChannel="106.7 FM"
       />
       <WebsiteSchema />
       
@@ -95,7 +99,7 @@ export default function Layout({
           {children}
         </motion.main>
         
-        <Footer />
+        <Footer logos={logos} />
       </div>
       
       <ToastContainer />

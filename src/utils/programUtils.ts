@@ -1,4 +1,4 @@
-import { Program } from "../data/mockData";
+import { Program } from "./api";
 
 const DAY_ABBR: Record<string, string> = {
   Monday: "Mon",
@@ -88,6 +88,34 @@ export const getCategoryEmoji = (category: string): string => {
     default:
       return "📻";
   }
+};
+
+// Sort programs by displayOrder (lower numbers first), then by schedule
+export const sortProgramsByDisplayOrder = (programs: Program[]): Program[] => {
+  // Create a copy of the array to avoid mutating the original
+  const sorted = [...programs].sort((a, b) => {
+    // First sort by displayOrder (null/undefined values go last)
+    const aOrder = a.displayOrder ?? Number.MAX_SAFE_INTEGER;
+    const bOrder = b.displayOrder ?? Number.MAX_SAFE_INTEGER;
+    
+    if (aOrder !== bOrder) {
+      return aOrder - bOrder;
+    }
+    
+    // If displayOrder is the same or both null, sort by schedule days
+    const dayOrder = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    const aFirstDay = a.schedule.days[0] ? dayOrder.indexOf(a.schedule.days[0]) : 999;
+    const bFirstDay = b.schedule.days[0] ? dayOrder.indexOf(b.schedule.days[0]) : 999;
+    
+    if (aFirstDay !== bFirstDay) {
+      return aFirstDay - bFirstDay;
+    }
+    
+    // Finally sort by time
+    return a.schedule.time.localeCompare(b.schedule.time);
+  });
+  
+  return sorted;
 };
 
 

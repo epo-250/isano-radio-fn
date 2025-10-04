@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { GetStaticPaths, GetStaticProps } from "next";
+import Head from "next/head";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -8,6 +9,7 @@ import SlugHero from "../../components/SlugHero";
 import { programApi, Program, TeamMember } from "../../utils/api";
 import { useAudio } from "../../contexts/AudioContext";
 import { getCategoryLabel } from "../../utils/programUtils";
+import { generateProgramSEO } from "../../utils/seoUtils";
 import MotionWrapper from "../../components/MotionWrapper";
 import StaggerContainer, { StaggerItem } from "../../components/StaggerContainer";
 
@@ -20,6 +22,9 @@ export default function ShowPage({ program, presenters }: ShowPageProps) {
   const [isCurrentlyLive, setIsCurrentlyLive] = useState(false);
   // const [currentLiveProgram, setCurrentLiveProgram] = useState<Program | null>(null);
   const { isPlaying, isLoading, togglePlay } = useAudio();
+
+  // Generate SEO data for this program
+  const seoData = generateProgramSEO(program);
 
   useEffect(() => {
     const checkLiveStatus = async () => {
@@ -48,6 +53,43 @@ export default function ShowPage({ program, presenters }: ShowPageProps) {
 
   return (
     <>
+      {/* SEO Meta Tags */}
+      <Head>
+        <title>{seoData.title}</title>
+        <meta name="description" content={seoData.description} />
+        <link rel="canonical" href={seoData.url} />
+        
+        {/* Open Graph */}
+        <meta property="og:type" content={seoData.type} />
+        <meta property="og:url" content={seoData.url} />
+        <meta property="og:title" content={seoData.title} />
+        <meta property="og:description" content={seoData.description} />
+        <meta property="og:image" content={seoData.image.startsWith('http') ? seoData.image : `https://urbanradiofm.com${seoData.image}`} />
+        <meta property="og:image:secure_url" content={seoData.image.startsWith('http') ? seoData.image : `https://urbanradiofm.com${seoData.image}`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={seoData.title} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:site_name" content="Urban Radio" />
+        
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content={seoData.url} />
+        <meta name="twitter:title" content={seoData.title} />
+        <meta name="twitter:description" content={seoData.description} />
+        <meta name="twitter:image" content={seoData.image.startsWith('http') ? seoData.image : `https://urbanradiofm.com${seoData.image}`} />
+        <meta name="twitter:image:alt" content={seoData.title} />
+        <meta name="twitter:site" content="@urbanradio106_7" />
+        <meta name="twitter:creator" content="@urbanradio106_7" />
+        
+        {/* Article specific */}
+        {seoData.section && <meta property="article:section" content={seoData.section} />}
+        {seoData.tags?.map((tag, index) => (
+          <meta key={index} property="article:tag" content={tag} />
+        ))}
+        
+      </Head>
+
       {/* Hero Section */}
       <SlugHero
         title={program.title}
@@ -181,7 +223,7 @@ export default function ShowPage({ program, presenters }: ShowPageProps) {
                         </div>
                         <div className="flex items-center space-x-3">
                           <MapPin size={16} className="text-urban-blue" />
-                          <span className="text-gray-700">Isano Radio</span>
+                          <span className="text-gray-700">Urban Radio</span>
                         </div>
                       </div>
                     </div>
@@ -252,7 +294,7 @@ export default function ShowPage({ program, presenters }: ShowPageProps) {
                             ) : (
                               <Radio className="inline mr-2" size={16} />
                             )}
-                            {isPlaying ? 'Pause Radio' : 'Listen to Isano Radio'}
+                            {isPlaying ? 'Pause Radio' : 'Listen to Urban Radio'}
                           </motion.button>
                         </div>
                       )}

@@ -19,54 +19,54 @@ export default function Contact() {
   const departments = [
     {
       name: "General Inquiries",
-      email: "info@isanoradio.com",
-      phone: "(+250) 784 811 494",
-      description: "For general questions about Isano Radio, programming, and community events.",
+      email: "info@urbanradiofm.com",
+      phone: "+250788609265",
+      description: "For general questions about Urban Radio, programming, and community events.",
     },
     {
       name: "Advertising & Sales",
-      email: "advertising@isanoradio.com",
-      phone: "(+250) 784 811 494",
-      description: "Interested in advertising with Isano Radio? Our sales team is here to help.",
+      email: "advertising@urbanradiofm.com",
+      phone: "+250788609265",
+      description: "Interested in advertising with Urban Radio? Our sales team is here to help.",
     },
     {
       name: "Technical Support",
-      email: "tech@isanoradio.com",
-      phone: "(+250) 784 811 494",
+      email: "tech@urbanradiofm.com",
+      phone: "+250788609265",
       description: "Having trouble with our live stream or website? Our tech team can assist.",
     },
     {
       name: "Community Events",
-      email: "events@isanoradio.com",
-      phone: "(+250) 784 811 494",
+      email: "events@urbanradiofm.com",
+      phone: "+250788609265",
       description: "Want to promote your community event? Let us know about it.",
     },
   ];
 
   const faqs = [
     {
-      question: "How can I listen to Isano Radio?",
-      answer: "You can listen to Isano Radio live on our website, through our mobile app, or tune in to FM 98.5 in your local area.",
+      question: "How can I listen to Urban Radio?",
+      answer: "You can listen to Urban Radio live on our website, through our mobile app, or tune in to FM 98.5 in your local area.",
     },
     {
       question: "Can I request a song?",
-      answer: "Yes! You can request songs through our website, social media, or by calling our request line at +250 123-4567.",
+      answer: "Yes! You can request songs through our website, social media, or by calling our request line at +250788609265.",
     },
     {
-      question: "How do I advertise with Isano Radio?",
-      answer: "Contact our advertising department at advertising@isanoradio.com or call +250 123-4568 to discuss advertising opportunities.",
+      question: "How do I advertise with Urban Radio?",
+      answer: "Contact our advertising department at advertising@urbanradiofm.com or call +250788609265 to discuss advertising opportunities.",
     },
     {
       question: "Can I submit my music for airplay?",
-      answer: "Absolutely! Local artists are welcome to submit their music. Send your tracks to music@isanoradio.com with your contact information.",
+      answer: "Absolutely! Local artists are welcome to submit their music. Send your tracks to music@urbanradiofm.com with your contact information.",
     },
     {
       question: "How can I get involved with community events?",
-      answer: "We&apos;re always looking for community partners and volunteers. Contact us at events@isanoradio.com to learn more.",
+      answer: "We&apos;re always looking for community partners and volunteers. Contact us at events@urbanradiofm.com to learn more.",
     },
     {
       question: "What are your broadcasting hours?",
-      answer: "Isano Radio broadcasts 24/7, providing music, news, and community content around the clock.",
+      answer: "Urban Radio broadcasts 24/7, providing music, news, and community content around the clock.",
     },
   ];
 
@@ -159,7 +159,7 @@ export default function Contact() {
                   <Phone className="text-urban-blue sm:w-6 sm:h-6" size={20} />
                 </motion.div>
                 <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-2">Call Us</h3>
-                <p className="text-sm sm:text-base text-gray-600 mb-1">+250 123-4567</p>
+                <p className="text-sm sm:text-base text-gray-600 mb-1">+250788609265</p>
                 <p className="text-xs sm:text-sm text-gray-500">Mon-Fri 9AM-6PM</p>
               </motion.div>
             </StaggerItem>
@@ -177,7 +177,7 @@ export default function Contact() {
                   <Mail className="text-urban-blue sm:w-6 sm:h-6" size={20} />
                 </motion.div>
                 <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-2">Email Us</h3>
-                <p className="text-sm sm:text-base text-gray-600 mb-1">info@isanoradio.com</p>
+                <p className="text-sm sm:text-base text-gray-600 mb-1">info@urbanradiofm.com</p>
                 <p className="text-xs sm:text-sm text-gray-500">We&apos;ll respond within 24 hours</p>
               </motion.div>
             </StaggerItem>
@@ -416,7 +416,7 @@ export default function Contact() {
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
             >
-              Find quick answers to common questions about Isano Radio.
+              Find quick answers to common questions about Urban Radio.
             </motion.p>
           </motion.div>
           <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-8">

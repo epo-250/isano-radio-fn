@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { GetStaticProps, GetStaticPaths } from "next";
+import Head from "next/head";
 import { motion } from "framer-motion";
 import { TeamMemberSchema } from "../../components/StructuredData";
-import { Mail, Phone, MapPin, Twitter, Linkedin, Instagram, Facebook, Youtube } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, Instagram, Facebook, Youtube } from "lucide-react";
 import SlugHero from "../../components/SlugHero";
 import { teamApi, programApi, TeamMember, Program } from "../../utils/api";
+import { generateTeamMemberSEO } from "../../utils/seoUtils";
 import ProgramCard from "../../components/ProgramCard";
 import MotionWrapper from "../../components/MotionWrapper";
 import StaggerContainer, { StaggerItem } from "../../components/StaggerContainer";
@@ -17,6 +19,9 @@ interface TeamMemberPageProps {
 export default function TeamMemberPage({ member: initialMember, memberPrograms: initialPrograms }: TeamMemberPageProps) {
   const [member] = useState<TeamMember>(initialMember);
   const [memberPrograms] = useState<Program[]>(initialPrograms);
+
+  // Generate SEO data for this team member
+  const seoData = generateTeamMemberSEO(member);
 
   // No need for periodic updates - data will be updated via manual revalidation
   // The component will receive fresh data when the page is revalidated
@@ -40,18 +45,66 @@ export default function TeamMemberPage({ member: initialMember, memberPrograms: 
   }, []);
 
   // At this point, member is guaranteed to exist and have all required properties
-  // We can safely destructure the values we need
-  const { fullName, role, bio, image, slug: memberSlug, experience, education, specialties, email, phone, joinDate, social, firstName } = member;
+  // We can safely destructure the values we need (optional fields with defaults)
+  const { 
+    fullName, 
+    role, 
+    bio, 
+    image, 
+    slug: memberSlug, 
+    experience = '', 
+    education = '', 
+    specialties = [], 
+    email = '', 
+    phone = '', 
+    joinDate = '', 
+    social = {}, 
+    firstName 
+  } = member;
 
   return (
     <>
+      {/* SEO Meta Tags */}
+      <Head>
+        <title>{seoData.title}</title>
+        <meta name="description" content={seoData.description} />
+        <link rel="canonical" href={seoData.url} />
+        
+        {/* Open Graph */}
+        <meta property="og:type" content={seoData.type} />
+        <meta property="og:url" content={seoData.url} />
+        <meta property="og:title" content={seoData.title} />
+        <meta property="og:description" content={seoData.description} />
+        <meta property="og:image" content={seoData.image.startsWith('http') ? seoData.image : `https://urbanradiofm.com${seoData.image}`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={seoData.title} />
+        <meta property="og:site_name" content="Urban Radio" />
+        
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content={seoData.url} />
+        <meta name="twitter:title" content={seoData.title} />
+        <meta name="twitter:description" content={seoData.description} />
+        <meta name="twitter:image" content={seoData.image.startsWith('http') ? seoData.image : `https://urbanradiofm.com${seoData.image}`} />
+        <meta name="twitter:image:alt" content={seoData.title} />
+        <meta name="twitter:site" content="@urbanradio106_7" />
+        <meta name="twitter:creator" content="@urbanradio106_7" />
+        
+        {/* Profile specific */}
+        {seoData.section && <meta property="profile:first_name" content={firstName} />}
+        {seoData.tags?.map((tag, index) => (
+          <meta key={index} property="profile:tag" content={tag} />
+        ))}
+      </Head>
+
       {/* SEO Structured Data */}
       <TeamMemberSchema
         name={fullName}
         jobTitle={role}
         description={bio}
         image={image}
-        url={`https://isanoradio.com/team/${memberSlug}`}
+        url={`https://urbanradiofm.com/team/${memberSlug}`}
       />
 
       {/* Hero Section */}
@@ -90,19 +143,23 @@ export default function TeamMemberPage({ member: initialMember, memberPrograms: 
                 </motion.h2>
                 
                 <StaggerContainer className="space-y-8" staggerDelay={0.2} viewport={{ once: false, margin: "-50px" }}>
-                  <StaggerItem direction="up">
-                    <div>
-                      <h3 className="text-xl font-semibold text-gray-900 mb-4">Experience</h3>
-                      <p className="text-gray-600">{experience}</p>
-                    </div>
-                  </StaggerItem>
+                  {experience && (
+                    <StaggerItem direction="up">
+                      <div>
+                        <h3 className="text-xl font-semibold text-gray-900 mb-4">Experience</h3>
+                        <p className="text-gray-600">{experience}</p>
+                      </div>
+                    </StaggerItem>
+                  )}
                   
-                  <StaggerItem direction="up">
-                    <div>
-                      <h3 className="text-xl font-semibold text-gray-900 mb-4">Education</h3>
-                      <p className="text-gray-600">{education}</p>
-                    </div>
-                  </StaggerItem>
+                  {education && (
+                    <StaggerItem direction="up">
+                      <div>
+                        <h3 className="text-xl font-semibold text-gray-900 mb-4">Education</h3>
+                        <p className="text-gray-600">{education}</p>
+                      </div>
+                    </StaggerItem>
+                  )}
                   
                   {specialties && specialties.length > 0 && (
                     <StaggerItem direction="up">
@@ -184,7 +241,7 @@ export default function TeamMemberPage({ member: initialMember, memberPrograms: 
                           const getIcon = (platform: string) => {
                             switch (platform) {
                               case 'facebook': return <Facebook size={16} />;
-                              case 'x': return <Twitter size={16} />;
+                              case 'x': return <span className="text-xs font-bold">𝕏</span>;
                               case 'instagram': return <Instagram size={16} />;
                               case 'linkedin': return <Linkedin size={16} />;
                               case 'youtube': return <Youtube size={16} />;

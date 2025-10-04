@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Facebook, Twitter, Instagram, Linkedin, Youtube } from "lucide-react";
+import { ChevronLeft, ChevronRight, Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 import Link from "next/link";
 import { TeamMember } from "../utils/api";
 
@@ -24,7 +24,7 @@ const TeamCard: React.FC<{ member: TeamMember }> = ({ member }) => {
   const getSocialIcon = (platform: string) => {
     switch (platform) {
       case 'facebook': return <Facebook size={16} />;
-      case 'x': return <Twitter size={16} />;
+      case 'x': return <span className="text-xs font-bold">𝕏</span>;
       case 'instagram': return <Instagram size={16} />;
       case 'linkedin': return <Linkedin size={16} />;
       case 'youtube': return <Youtube size={16} />;
@@ -32,7 +32,7 @@ const TeamCard: React.FC<{ member: TeamMember }> = ({ member }) => {
     }
   };
 
-  const socialLinks = Object.entries(member.social).filter(([, url]) => url);
+  const socialLinks = Object.entries(member.social || {}).filter(([, url]) => url);
 
   return (
     <Link href={`/team/${member.slug}`}>

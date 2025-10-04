@@ -42,6 +42,18 @@ export interface AdvertisingInquiry {
   message: string;
 }
 
+export interface Logo {
+  _id: string;
+  name: string;
+  imageUrl: string;
+  website?: string;
+  isActive: boolean;
+  displayOrder: number;
+  uploadedBy: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface TeamMember {
   _id: string;
   slug: string;
@@ -53,21 +65,23 @@ export interface TeamMember {
   bio: string;
   image: string;
   additionalImages?: string[];
-  email: string;
-  phone: string;
-  social: {
+  // Made optional fields
+  email?: string;
+  phone?: string;
+  social?: {
     facebook?: string;
     x?: string;
     instagram?: string;
     linkedin?: string;
     youtube?: string;
   };
-  specialties: string[];
-  experience: string;
-  education: string;
-  programs: string[];
-  joinDate: string;
+  specialties?: string[];
+  experience?: string;
+  education?: string;
+  programs?: string[];
+  joinDate?: string;
   isActive: boolean;
+  displayOrder?: number;
   createdAt: string;
   updatedAt: string;
 }
@@ -91,6 +105,7 @@ export interface Program {
   isActive: boolean;
   isShow: boolean;
   status: 'live' | 'scheduled' | 'archived';
+  displayOrder?: number;
   createdAt: string;
   updatedAt: string;
 }
@@ -246,6 +261,15 @@ export const formApi = {
   // Advertising inquiry submission
   async submitAdvertisingInquiry(data: AdvertisingInquiry): Promise<ApiResponse<{ message: string }>> {
     const response = await api.post('/advertising', data);
+    return response.data;
+  },
+};
+
+// Logo API
+export const logoApi = {
+  // Get public logos (active only)
+  async getLogos(): Promise<ApiResponse<Logo[]>> {
+    const response = await api.get('/logos');
     return response.data;
   },
 };

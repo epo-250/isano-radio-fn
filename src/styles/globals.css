@@ -49,48 +49,90 @@
     backdrop-filter: blur(10px);
   }
 
-  /* Custom Volume Slider Styles */
-  .slider {
-    -webkit-appearance: none !important;
-    appearance: none !important;
-    outline: none !important;
-    background: #e5e7eb !important;
-    border-radius: 8px !important;
-    height: 8px !important;
+  /* RC Slider Custom Styles */
+  .rc-slider {
+    position: relative;
+    height: 14px;
+    padding: 5px 0;
+    width: 100%;
+    border-radius: 6px;
+    touch-action: none;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   }
 
-  .slider::-webkit-slider-thumb {
-    -webkit-appearance: none !important;
-    appearance: none !important;
-    width: 20px !important;
-    height: 20px !important;
-    border-radius: 50% !important;
-    background: #2A89C7 !important;
-    cursor: pointer !important;
-    border: 3px solid #ffffff !important;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+  .rc-slider * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   }
 
-  .slider::-moz-range-thumb {
-    width: 20px !important;
-    height: 20px !important;
-    border-radius: 50% !important;
-    background: #2A89C7 !important;
-    cursor: pointer !important;
-    border: 3px solid #ffffff !important;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+  .rc-slider-rail {
+    position: absolute;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.3);
+    height: 3px;
+    border-radius: 6px;
   }
 
-  .slider::-webkit-slider-track {
-    background: transparent !important;
+  .rc-slider-track {
+    position: absolute;
+    left: 0;
+    height: 3px;
+    border-radius: 6px;
+    background-color: #F4BB3D;
   }
 
-  .slider::-moz-range-track {
-    background: transparent !important;
+  .rc-slider-handle {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    cursor: -webkit-grab;
+    cursor: grab;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    background-color: #2A89C7;
+    touch-action: pan-x;
+    margin-top: -6.5px;
+    transition: all 0.2s ease;
   }
 
-  .slider:focus {
-    outline: none !important;
+  .rc-slider-handle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  .rc-slider-handle:active {
+    transform: scale(1.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  }
+
+  .rc-slider-handle-dragging {
+    cursor: -webkit-grabbing;
+    cursor: grabbing;
+  }
+
+  .rc-slider-handle:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(42, 137, 199, 0.3);
+  }
+
+  /* Mobile-specific RC slider enhancements */
+  @media (max-width: 640px) {
+    .rc-slider-handle {
+      width: 20px;
+      height: 20px;
+      margin-top: -8px;
+      border: 3px solid #ffffff;
+    }
+    
+    .rc-slider-track {
+      height: 4px;
+    }
+    
+    .rc-slider-rail {
+      height: 4px;
+    }
   }
 } 
 

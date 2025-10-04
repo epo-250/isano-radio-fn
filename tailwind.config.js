@@ -8,14 +8,14 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'urban-blue': '#1E3A8A',        // main blue from logo
-        'urban-gold': '#FBBF24',        // yellow/gold text
-        'urban-blue-dark': '#1E40AF',   // darker blue shade
-        'urban-blue-light': '#3B82F6',  // lighter blue wave
-        'urban-gold-dark': '#D97706',   // deeper yellow
-        'urban-gold-light': '#FCD34D',  // lighter yellow
-        'urban-maroon': '#800000',      // extra brand color
-        'urban-maroon-dark': '#660000', // darker maroon
+        'urban-blue': '#2A89C7',
+        'urban-gold': '#F4BB3D',
+        'urban-blue-dark': '#1e6b9a',
+        'urban-blue-light': '#4a9fd4',
+        'urban-gold-dark': '#e6a92e',
+        'urban-gold-light': '#f6c55a',
+        'urban-maroon': '#800000',
+        'urban-maroon-dark': '#660000',
       },
       fontFamily: {
         'sans': ['Inter', 'system-ui', 'sans-serif'],
@@ -48,4 +48,4 @@ module.exports = {
     },
   },
   plugins: [],
-}
+} 

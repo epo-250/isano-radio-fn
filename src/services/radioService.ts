@@ -36,7 +36,7 @@ class RadioService {
   } = {
     data: null,
     timestamp: 0,
-    ttl: 60000, // 1 minute cache
+    ttl: 30000, // 30 seconds cache for more frequent updates
   };
 
   private async fetchWithCache<T>(endpoint: string): Promise<T> {
@@ -48,7 +48,9 @@ class RadioService {
     }
 
     try {
-      const response = await api.get(endpoint);
+      // Add cache-busting parameter to force fresh data
+      const cacheBuster = `?t=${now}`;
+      const response = await api.get(`${endpoint}${cacheBuster}`);
       return response.data;
     } catch (error) {
       console.warn(`Failed to fetch ${endpoint}:`, error);
@@ -63,6 +65,7 @@ class RadioService {
         this.fetchWithCache<{ success: boolean; data: Program }>('/programs/current'),
         this.fetchWithCache<{ success: boolean; data: Program }>('/programs/next')
       ]);
+
 
       const currentProgram = currentRes.success ? currentRes.data : null;
       const nextProgram = nextRes.success ? nextRes.data : null;
@@ -150,6 +153,12 @@ class RadioService {
   clearCache(): void {
     this.cache.data = null;
     this.cache.timestamp = 0;
+  }
+
+  // Method to force refresh data (bypass cache)
+  async getRadioStatusFresh(): Promise<RadioStatus> {
+    this.clearCache();
+    return this.getRadioStatus();
   }
 }
 

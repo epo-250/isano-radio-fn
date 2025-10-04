@@ -1,7 +1,7 @@
 {
-  "name": "Isano Radio - Your Voice, Your Music, Your Community",
-  "short_name": "Isano Radio",
-  "description": "Isano Radio brings you the best in music, news, and community content. Listen live and discover new artists.",
+  "name": "Urban Radio - Your Voice, Your Music, Your Community",
+  "short_name": "Urban Radio",
+  "description": "Urban Radio brings you the best in music, news, and community content. Listen live and discover new artists.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#2A89C7",
@@ -45,35 +45,37 @@
   "categories": ["music", "entertainment", "media", "radio", "community"],
   "screenshots": [
     {
-      "src": "/images/isano-radio-hero.jpg",
-      "sizes": "1280x720",
-      "type": "image/jpeg",
+      "src": "/images/footer-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "form_factor": "wide",
-      "label": "Isano Radio Homepage"
+      "label": "Urban Radio Homepage"
     }
   ],
   "shortcuts": [
     {
       "name": "Listen Live",
       "short_name": "Live",
-      "description": "Listen to Isano Radio live stream",
+      "description": "Listen to Urban Radio live stream",
       "url": "/live",
       "icons": [
         {
-          "src": "/icons/radio-icon.png",
-          "sizes": "96x96"
+      "src": "/icons/radio-icon.png",
+      "sizes": "96x96",
+      "type": "image/png"
         }
       ]
     },
     {
       "name": "Contact Us",
       "short_name": "Contact",
-      "description": "Get in touch with Isano Radio",
+      "description": "Get in touch with Urban Radio",
       "url": "/contact",
       "icons": [
         {
-          "src": "/icons/contact-icon.png",
-          "sizes": "96x96"
+      "src": "/icons/contact-icon.png",
+      "sizes": "96x96",
+      "type": "image/png"
         }
       ]
     }

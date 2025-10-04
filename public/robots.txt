@@ -1,4 +1,6 @@
 User-agent: *
 Disallow: /api/
+Allow: /favicon.ico
+Allow: /icons/
 
-Sitemap: https://isanoradio.com/sitemap.xml 
+Sitemap: https://urbanradiofm.com/sitemap.xml 

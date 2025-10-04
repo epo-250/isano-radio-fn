@@ -1,9 +1,11 @@
 import React from "react";
 import { GetStaticProps } from "next";
 import HomeHero from "../components/HomeHero";
+import BrandingSection from "../components/BrandingSection";
 import ProgramSlider from "../components/ProgramSlider";
 import FeaturedCards from "../components/FeaturedCards";
 import { programApi, Program } from "../utils/api";
+import { sortProgramsByDisplayOrder } from "../utils/programUtils";
 
 interface HomePageProps {
   featuredPrograms: Program[];
@@ -23,6 +25,9 @@ export default function Home({
         featuredPrograms={featuredPrograms}
         currentLiveProgram={currentLiveProgram}
       />
+
+      {/* Always Visible Branding Section */}
+      <BrandingSection />
    
       {/* Featured Programs Slider */}
       <ProgramSlider 
@@ -54,14 +59,18 @@ export const getStaticProps: GetStaticProps<HomePageProps> = async () => {
       };
     }
 
-    // Filter and limit featured programs
-    const featuredPrograms = featuredResponse.data
-      .filter(program => program.isActive && program.isShow)
-      .slice(0, 5);
+    // Filter and limit featured programs, then sort by displayOrder
+    const featuredPrograms = sortProgramsByDisplayOrder(
+      featuredResponse.data
+        .filter(program => program.isActive && program.isShow)
+        .slice(0, 5)
+    );
 
-    // Filter active programs for slider
-    const activePrograms = activeResponse.data
-      .filter(program => program.isActive && program.isLive && program.isShow);
+    // Filter active programs for slider, then sort by displayOrder
+    const activePrograms = sortProgramsByDisplayOrder(
+      activeResponse.data
+        .filter(program => program.isActive && program.isLive && program.isShow)
+    );
 
     return {
       props: {

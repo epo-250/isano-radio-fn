@@ -8,6 +8,7 @@ const revalidationPaths: string[] = [
   "/about",
   "/gallery",
   "/live",
+  "/sitemap.xml",
 ];
 
 export default revalidationPaths;

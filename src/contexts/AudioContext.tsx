@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, useRef, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useRef, ReactNode, useEffect, useCallback } from 'react';
+import { useWebSocket } from './WebSocketContext';
 
 interface AudioContextType {
   isPlaying: boolean;
@@ -6,6 +7,8 @@ interface AudioContextType {
   error: string | null;
   volume: number;
   isMuted: boolean;
+  isStreamAvailable: boolean;
+  currentStreamUrl: string | null;
   play: () => Promise<void>;
   pause: () => void;
   togglePlay: () => Promise<void>;
@@ -35,19 +38,37 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
   const [isMuted, setIsMuted] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
 
-  // Stream URL (configurable via env)
-  const STREAM_URL = process.env.NEXT_PUBLIC_STREAM_URL;
+  // Get stream data from WebSocket
+  const { radioStatus } = useWebSocket();
+  const isStreamAvailable = radioStatus?.isStreamAvailable || false;
+  const currentStreamUrl = radioStatus?.streamUrl || null;
+
+
+  // Update stream URL when WebSocket data changes
+  useEffect(() => {
+    if (currentStreamUrl && isStreamAvailable) {
+      setError(null);
+    } else if (!isStreamAvailable) {
+      setError('Stream is currently unavailable');
+    }
+  }, [currentStreamUrl, isStreamAvailable]);
 
   const play = async () => {
     if (!audioRef.current) return;
+
+    // Check if stream is available
+    if (!isStreamAvailable || !currentStreamUrl) {
+      setError('Stream is offline');
+      return;
+    }
 
     try {
       setIsLoading(true);
       setError(null);
       
-      // Set the source if not already set
-      if (!audioRef.current.src) {
-        audioRef.current.src = STREAM_URL ?? '';
+      // Set the source to the stream URL
+      if (audioRef.current.src !== currentStreamUrl) {
+        audioRef.current.src = currentStreamUrl!;
       }
       
       await audioRef.current.play();
@@ -102,6 +123,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
     audioRef.current.muted = newMutedState;
   };
 
+
   return (
     <AudioContext.Provider value={{ 
       isPlaying, 
@@ -109,11 +131,13 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
       error, 
       volume, 
       isMuted, 
+      isStreamAvailable, 
+      currentStreamUrl,
       play, 
       pause, 
       togglePlay, 
       setVolume, 
-      toggleMute 
+      toggleMute
     }}>
       {/* Hidden audio element */}
       <audio

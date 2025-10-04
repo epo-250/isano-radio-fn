@@ -6,9 +6,10 @@ import {
   TrendingUp, 
   Target, 
   CheckCircle, 
-  Star,
   Send,
-  Radio
+  Radio,
+  Download,
+  FileText
 } from "lucide-react";
 import { AdvertisePageSchema } from "../components/StructuredData";
 import PageHero from "../components/PageHero";
@@ -83,59 +84,6 @@ const AdvertisePage: React.FC = () => {
     }
   };
 
-  const advertisingPackages = [
-    {
-      name: "Starter",
-      price: "RWF 389,000",
-      period: "per month",
-      description: "Perfect for small businesses getting started with radio advertising",
-      features: [
-        "30-second spots",
-        "Morning drive time (6AM-9AM)",
-        "50 spots per month",
-        "Basic targeting",
-        "Performance report",
-        "Social media mention"
-      ],
-      popular: false
-    },
-    {
-      name: "Professional",
-      price: "RWF 779,000",
-      period: "per month",
-      description: "Our most popular package for growing businesses",
-      features: [
-        "30 & 60-second spots",
-        "Prime time slots (6AM-6PM)",
-        "100 spots per month",
-        "Advanced targeting",
-        "Detailed analytics",
-        "Social media campaign",
-        "Website banner placement",
-        "Monthly consultation"
-      ],
-      popular: true
-    },
-    {
-      name: "Premium",
-      price: "RWF 1,299,000",
-      period: "per month",
-      description: "Maximum exposure for established businesses",
-      features: [
-        "30, 60 & 120-second spots",
-        "All time slots available",
-        "200 spots per month",
-        "Premium targeting",
-        "Comprehensive analytics",
-        "Full social media campaign",
-        "Website & app placement",
-        "Weekly consultation",
-        "Custom jingle production",
-        "Event sponsorship opportunities"
-      ],
-      popular: false
-    }
-  ];
 
   const benefits = [
     {
@@ -174,8 +122,8 @@ const AdvertisePage: React.FC = () => {
       
       {/* Hero Section */}
       <PageHero
-        title="Advertise on Isano Radio"
-        description="Reach thousands of engaged listeners in your community. Our proven advertising solutions help businesses grow and connect with their target audience."
+        title="Advertise on Urban Radio"
+        description="Reach thousands of engaged listeners in your community. Download our comprehensive rate card to explore advertising opportunities and connect with your target audience."
         background="blue"
       >
         <div className="grid lg:grid-cols-2 gap-12 items-center mt-12">
@@ -264,11 +212,11 @@ const AdvertisePage: React.FC = () => {
             className="text-center mb-16"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Why Advertise with Isano Radio?
+              Why Advertise with Urban Radio?
             </h2>
             <p className="text-xl text-gray-600 max-w-6xl mx-auto">
               Radio advertising offers unique advantages that digital platforms can&apos;t match. 
-              Here&apos;s why businesses choose Isano Radio for their advertising needs.
+              Here&apos;s why businesses choose Urban Radio for their advertising needs.
             </p>
           </motion.div>
 
@@ -295,9 +243,9 @@ const AdvertisePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Pricing Packages */}
+      {/* Rate Card Download Section */}
       <section className="py-20 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -306,62 +254,56 @@ const AdvertisePage: React.FC = () => {
             className="text-center mb-16"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Advertising Packages
+              Download Our Rate Card
             </h2>
-            <p className="text-xl text-gray-600 max-w-6xl mx-auto">
-              Choose the perfect advertising package for your business. All packages include 
-              professional production and detailed performance analytics.
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Get detailed information about our advertising packages, pricing, and available time slots. 
+              Download our comprehensive rate card to explore all advertising opportunities.
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {advertisingPackages.map((pkg, index) => (
-              <motion.div
-                key={pkg.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className={`card p-8 relative ${pkg.popular ? 'ring-2 ring-urban-gold' : ''}`}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="bg-white rounded-2xl shadow-xl p-8 md:p-12 text-center"
+          >
+            <div className="mb-8">
+              <div className="inline-flex items-center justify-center w-20 h-20 bg-urban-blue/10 rounded-full mb-6">
+                <FileText size={40} className="text-urban-blue" />
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                Urban Radio Rate Card 2024
+              </h3>
+              <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
+                Our comprehensive rate card includes detailed pricing for all advertising packages, 
+                time slot availability, special promotions, and contact information for our sales team.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <a
+                href="/docs/UR-Rate-Card.pdf"
+                download="UR-Rate-Card.pdf"
+                className="inline-flex items-center space-x-3 bg-urban-blue hover:bg-[#2378B0] text-white font-semibold px-8 py-4 rounded-xl transition-colors duration-200 shadow-lg hover:shadow-xl"
               >
-                {pkg.popular && (
-                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                    <span className="bg-urban-gold text-white px-4 py-2 rounded-full text-sm font-semibold">
-                      Most Popular
-                    </span>
-                  </div>
-                )}
-                
-                <div className="text-center mb-8">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                    {pkg.name}
-                  </h3>
-                  <div className="mb-4">
-                    <span className="text-4xl font-bold text-urban-blue">{pkg.price}</span>
-                    <span className="text-gray-600">/{pkg.period}</span>
-                  </div>
-                  <p className="text-gray-600">
-                    {pkg.description}
-                  </p>
-                </div>
+                <Download size={20} />
+                <span>Download Rate Card (PDF)</span>
+              </a>
+              
+              <div className="text-sm text-gray-500">
+                <p>File size: ~250 KB</p>
+                <p>Last updated: May 2025</p>
+              </div>
+            </div>
 
-                <ul className="space-y-4 mb-8">
-                  {pkg.features.map((feature) => (
-                    <li key={feature} className="flex items-center space-x-3">
-                      <CheckCircle size={20} className="text-urban-blue flex-shrink-0" />
-                      <span className="text-gray-700">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <button
-                  className="w-full btn-primary"
-                >
-                  Choose {pkg.name}
-                </button>
-              </motion.div>
-            ))}
-          </div>
+            <div className="mt-8 pt-8 border-t border-gray-200">
+              <p className="text-sm text-gray-600">
+                Need help understanding our rates? Contact our advertising team for a personalized consultation.
+              </p>
+            </div>
+          </motion.div>
         </div>
       </section>
 
@@ -465,7 +407,7 @@ const AdvertisePage: React.FC = () => {
                     onChange={handleInputChange}
                     required
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-urban-blue focus:border-transparent transition-colors"
-                    placeholder="(555) 123-4567"
+                    placeholder="(250) 1234-5678"
                   />
                 </div>
               </div>
@@ -528,68 +470,6 @@ const AdvertisePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-20 bg-gray-900 text-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              What Our Advertisers Say
-            </h2>
-            <p className="text-xl text-gray-300">
-              Don&apos;t just take our word for it - hear from businesses that have grown with Isano Radio.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                name: "Maria Santos",
-                company: "Santos Auto Repair",
-                content: "Advertising on Isano Radio helped us increase our customer base by 40% in just 6 months. The local reach is incredible!",
-                rating: 5,
-              },
-              {
-                name: "John Davis",
-                company: "Davis Real Estate",
-                content: "The team at Isano Radio really understands our market. Our listings get more views and we&apos;ve closed more deals since starting our campaign.",
-                rating: 5,
-              },
-              {
-                name: "Lisa Chen",
-                company: "Chen&apos;s Restaurant",
-                content: "Our weekend specials are now packed thanks to Isano Radio advertising. The ROI has been fantastic for our business.",
-                rating: 5,
-              },
-            ].map((testimonial, index) => (
-              <motion.div
-                key={testimonial.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-gray-800 rounded-xl p-6"
-              >
-                <div className="flex mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} size={20} className="text-urban-gold fill-current" />
-                  ))}
-                </div>
-                <p className="text-gray-300 mb-4 italic">&ldquo;{testimonial.content}&rdquo;</p>
-                <div>
-                  <p className="font-semibold text-white">{testimonial.name}</p>
-                  <p className="text-sm text-gray-400">{testimonial.company}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
     </div>
   );
 };

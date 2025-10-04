@@ -127,6 +127,25 @@ const nextConfig = {
           },
         ],
       },
+      // Favicon caching headers
+      {
+        source: "/favicon.ico",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/icons/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
       // Long-term caching for Next.js build assets only
       {
         source: "/_next/static/:path*",

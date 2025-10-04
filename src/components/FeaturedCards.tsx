@@ -19,7 +19,7 @@ type Card = {
 const cards: Card[] = [
   {
     title: "Deep and Exclusive\nupdates right on time.",
-    buttonLabel: "Read Isano NEWS",
+    buttonLabel: "Read Urban  NEWS",
     buttonHref: "/news",
     buttonVariant: "blue",
     animationId: "lottie-news",
@@ -27,7 +27,7 @@ const cards: Card[] = [
   {
     title: "Through our Lens,\nstay updated",
     buttonLabel: "Watch Live",
-    buttonHref: "/live",
+    buttonHref: "https://www.youtube.com/@urbanradio106.7fm",
     icon: Youtube,
     buttonVariant: "red",
     animationId: "lottie-live",
@@ -58,7 +58,6 @@ const FeaturedCards: React.FC = () => {
       Object.entries(sources).forEach(([id, path]) => {
         const container = refs.current[id];
         if (!container) {
-          console.log(`Container not found for ${id}`);
           return;
         }
         
@@ -74,7 +73,6 @@ const FeaturedCards: React.FC = () => {
             },
           });
           animations.push(anim);
-          console.log(`Lottie animation loaded for ${id}`);
         } catch (error) {
           console.error(`Failed to load lottie animation for ${id}:`, error);
         }
@@ -132,8 +130,10 @@ const FeaturedCards: React.FC = () => {
               {/* Button area - half outside the card */}
               <Link
                 href={buttonHref}
+                target={buttonHref.startsWith('http') ? '_blank' : undefined}
+                rel={buttonHref.startsWith('http') ? 'noopener noreferrer' : undefined}
                 className={`absolute left-1/2 -translate-x-1/2 -bottom-5 inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full font-semibold text-white transition-colors duration-200 shadow-md hover:shadow-lg overflow-hidden whitespace-nowrap ${
-                  buttonVariant === "red" ? "bg-red-600 hover:bg-red-700" : "bg-urban-blue hover:bg-urban-blue-dark"
+                  buttonVariant === "red" ? "bg-red-600 hover:bg-red-700" : "bg-[#2A89C7] hover:bg-[#2378B0]"
                 }`}
               >
                 <span className="relative z-10 inline-flex items-center gap-2 text-[11px] sm:text-sm whitespace-nowrap">

@@ -201,13 +201,6 @@ const ProgramCard: React.FC<ProgramCardProps> = ({
           </button>
         )}
 
-        {/* Showcase schedule semi-circle overlay (smaller text, no white border) */}
-        {variant === 'showcase' && (
-          <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-44 h-20 bg-urban-blue rounded-t-full shadow-lg flex flex-col items-center justify-center text-center">
-            <div className="text-urban-gold text-xs font-semibold leading-tight">{formatScheduleDaysCompact(program.schedule.days)}</div>
-            <div className="text-white text-sm font-bold leading-tight tracking-wide">{program.schedule.time}</div>
-          </div>
-        )}
       </div>
 
       {/* Program Content */}

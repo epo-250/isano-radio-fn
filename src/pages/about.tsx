@@ -317,11 +317,11 @@ export default function AboutPage() {
               
               <div className="space-y-4">
                 {[
-                  { platform: "Instagram", handle: "@urbanradio92.0", icon: Instagram, color: "from-pink-500 to-purple-500" },
-                  { platform: "TikTok", handle: "@urbanradio92.0", icon: Music, color: "from-black to-gray-800" },
-                  { platform: "X (Twitter)", handle: "@urbanradio106_7", icon: MessageCircle, color: "from-gray-800 to-black" },
+                  { platform: "Instagram", handle: "@isanoradio92.0", icon: Instagram, color: "from-pink-500 to-purple-500" },
+                  { platform: "TikTok", handle: "@isanoradio92.0", icon: Music, color: "from-black to-gray-800" },
+                  { platform: "X (Twitter)", handle: "@isanoradio106_7", icon: MessageCircle, color: "from-gray-800 to-black" },
                   { platform: "Facebook", handle: "Isano Radio 92.0", icon: Facebook, color: "from-blue-600 to-blue-700" },
-                  { platform: "YouTube", handle: "@urbanradio92.0fm", icon: Youtube, color: "from-red-500 to-red-600" }
+                  { platform: "YouTube", handle: "@isanoradio92.0fm", icon: Youtube, color: "from-red-500 to-red-600" }
                 ].map((social, index) => (
                   <motion.div 
                     key={index} 

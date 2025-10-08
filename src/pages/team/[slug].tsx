@@ -63,11 +63,11 @@ export default function TeamMemberPage({ member: initialMember, memberPrograms: 
         <meta property="og:url" content={seoData.url} />
         <meta property="og:title" content={seoData.title} />
         <meta property="og:description" content={seoData.description} />
-        <meta property="og:image" content={seoData.image.startsWith('http') ? seoData.image : `https://urbanradiofm.com${seoData.image}`} />
+        <meta property="og:image" content={seoData.image.startsWith('http') ? seoData.image : `https://isanoradiofm.com${seoData.image}`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={seoData.title} />
         <meta name="twitter:description" content={seoData.description} />
-        <meta name="twitter:image" content={seoData.image.startsWith('http') ? seoData.image : `https://urbanradiofm.com${seoData.image}`} />
+        <meta name="twitter:image" content={seoData.image.startsWith('http') ? seoData.image : `https://isanoradiofm.com${seoData.image}`} />
         {seoData.section && <meta property="profile:first_name" content={firstName} />}
       </Head>
 
@@ -76,7 +76,7 @@ export default function TeamMemberPage({ member: initialMember, memberPrograms: 
         jobTitle={role}
         description={bio}
         image={image}
-        url={`https://urbanradiofm.com/team/${memberSlug}`}
+        url={`https://isanoradiofm.com/team/${memberSlug}`}
       />
 
       <TeamSlugHero

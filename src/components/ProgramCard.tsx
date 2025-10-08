@@ -143,12 +143,13 @@ const ProgramCard: React.FC<ProgramCardProps> = ({
       </div>
 
       {/* Program Banner Image */}
-      <div className={`relative ${getImageHeight()} overflow-hidden`}>
+      <div className={`relative ${getImageHeight()} overflow-hidden bg-gradient-to-br from-isano-blue/20 to-isano-blue-dark/20`}>
         <Image
           src={program.bannerImage || "/images/footer-logo.png"}
           alt={program.title}
           fill
-          className="object-contain transition-transform duration-700 group-hover:scale-110"
+          className="object-cover transition-transform duration-700 group-hover:scale-110"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           onError={(e) => {
             const target = e.target as HTMLImageElement;
             target.src = "/images/footer-logo.png";

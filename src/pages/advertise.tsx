@@ -122,7 +122,7 @@ const AdvertisePage: React.FC = () => {
       
       {/* Hero Section */}
       <PageHero
-        title="Advertise on Urban Radio"
+        title="Advertise on Isano Radio"
         description="Reach thousands of engaged listeners in your community. Download our comprehensive rate card to explore advertising opportunities and connect with your target audience."
         background="blue"
       >
@@ -212,11 +212,11 @@ const AdvertisePage: React.FC = () => {
             className="text-center mb-16"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Why Advertise with Urban Radio?
+              Why Advertise with Isano Radio?
             </h2>
             <p className="text-xl text-gray-600 max-w-6xl mx-auto">
               Radio advertising offers unique advantages that digital platforms can&apos;t match. 
-              Here&apos;s why businesses choose Urban Radio for their advertising needs.
+              Here&apos;s why businesses choose Isano Radio for their advertising needs.
             </p>
           </motion.div>
 
@@ -274,7 +274,7 @@ const AdvertisePage: React.FC = () => {
                 <FileText size={40} className="text-isano-blue" />
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                Urban Radio Rate Card 2024
+                Isano Radio Rate Card 2024
               </h3>
               <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
                 Our comprehensive rate card includes detailed pricing for all advertising packages, 

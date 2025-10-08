@@ -16,7 +16,7 @@ type SEOProps = {
 export default function SEO({
   title = "Isano Radio - Your Voice, Your Music, Your Community",
   description = "Isano Radio brings you the best in music, news, and community content. Listen live, discover new artists, and stay connected with your community through our diverse programming.",
-  url = "https://urbanradiofm.com",
+  url = "https://isanoradiofm.com",
   image = "/images/footer-logo.png",
   type = "website",
   publishedTime,
@@ -73,8 +73,8 @@ export default function SEO({
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image.startsWith('http') ? image : `${url}${image}`} />
       <meta name="twitter:image:alt" content={title} />
-      <meta name="twitter:site" content="@urbanradio106_7" />
-      <meta name="twitter:creator" content="@urbanradio106_7" />
+      <meta name="twitter:site" content="@isanoradio106_7" />
+      <meta name="twitter:creator" content="@isanoradio106_7" />
       <meta name="twitter:label1" content="Est. reading time" />
       <meta name="twitter:data1" content="2 minutes" />
 

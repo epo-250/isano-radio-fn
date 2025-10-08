@@ -270,7 +270,7 @@ export default function Shows({ programs: initialPrograms }: ProgramsPageProps) 
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.0, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
             >
-              Tune in to Urban Radio and experience the best in music, news, and entertainment. Available 24/7 on all your favorite platforms.
+              Tune in to Isano Radio and experience the best in music, news, and entertainment. Available 24/7 on all your favorite platforms.
             </motion.p>
             <motion.div 
               className="flex flex-col sm:flex-row gap-4 justify-center"

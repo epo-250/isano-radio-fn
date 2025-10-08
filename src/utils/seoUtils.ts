@@ -13,7 +13,7 @@ export interface SEOData {
   tags?: string[];
 }
 
-const BASE_URL = 'https://urbanradiofm.com';
+const BASE_URL = 'https://isanoradiofm.com';
 
 export function generateProgramSEO(program: Program): SEOData {
   const presenterNames = program.presenters
@@ -73,7 +73,7 @@ export function generateTeamMemberSEO(member: TeamMember): SEOData {
 
 export function generateHomePageSEO(): SEOData {
   return {
-    title: "Isano Radio 92.0 FM - Rwanda's Original Voice of Urban Culture",
+    title: "Isano Radio 92.0 FM - Rwanda's Original Voice of Isano Culture",
     description: "Isano Radio 92.0 FM brings you the best in music, news, and community content. Listen live, discover new artists, and stay connected with your community through our diverse programming.",
     url: BASE_URL,
     image: '/images/footer-logo.png',

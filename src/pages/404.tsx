@@ -17,7 +17,7 @@ export default function NotFoundPage() {
       {[1, 2, 3, 4].map((i) => (
         <motion.div
           key={i}
-          className="absolute border-2 border-urban-blue/20 rounded-full"
+          className="absolute border-2 border-isano-blue/20 rounded-full"
           initial={{ scale: 0, opacity: 1 }}
           animate={{ 
             scale: [0, 2, 3, 4],
@@ -60,7 +60,7 @@ export default function NotFoundPage() {
         {['♪', '♫', '♩', '♬'].map((note, i) => (
           <motion.div
             key={i}
-            className="absolute text-urban-blue/20 text-2xl font-bold"
+            className="absolute text-isano-blue/20 text-2xl font-bold"
             initial={{ 
               x: Math.random() * windowSize.width,
               y: windowSize.height + 50,
@@ -113,7 +113,7 @@ export default function NotFoundPage() {
               {/* Screen */}
               <div className="absolute top-6 left-6 right-6 h-16 bg-black rounded-lg border-2 border-gray-600 flex items-center justify-center">
                 <motion.div
-                  className="text-urban-gold text-sm font-mono"
+                  className="text-isano-gold text-sm font-mono"
                   animate={{ opacity: [1, 0.5, 1] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 >
@@ -123,7 +123,7 @@ export default function NotFoundPage() {
               
               {/* 404 Display */}
               <motion.div
-                className="absolute top-28 left-1/2 transform -translate-x-1/2 text-6xl font-black text-urban-gold"
+                className="absolute top-28 left-1/2 transform -translate-x-1/2 text-6xl font-black text-isano-gold"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 0.8, delay: 0.5, type: "spring", bounce: 0.4 }}
@@ -134,7 +134,7 @@ export default function NotFoundPage() {
               {/* Controls */}
               <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex items-center gap-4">
                 <motion.button
-                  className="w-8 h-8 bg-urban-blue rounded-full flex items-center justify-center"
+                  className="w-8 h-8 bg-isano-blue rounded-full flex items-center justify-center"
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                   onClick={() => setIsPlaying(!isPlaying)}
@@ -143,7 +143,7 @@ export default function NotFoundPage() {
                 </motion.button>
                 <div className="w-16 h-2 bg-gray-600 rounded-full">
                   <motion.div 
-                    className="h-full bg-urban-gold rounded-full"
+                    className="h-full bg-isano-gold rounded-full"
                     initial={{ width: "30%" }}
                     animate={{ width: isPlaying ? "70%" : "30%" }}
                     transition={{ duration: 0.3 }}
@@ -154,7 +154,7 @@ export default function NotFoundPage() {
               {/* Antenna */}
               <div className="absolute -top-8 right-8 w-1 h-12 bg-gray-600 rounded-full">
                 <motion.div
-                  className="absolute -top-2 -left-1 w-3 h-3 bg-urban-gold rounded-full"
+                  className="absolute -top-2 -left-1 w-3 h-3 bg-isano-gold rounded-full"
                   animate={{ opacity: [1, 0.3, 1] }}
                   transition={{ duration: 1.5, repeat: Infinity }}
                 />
@@ -170,7 +170,7 @@ export default function NotFoundPage() {
           >
             <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
               Lost in the{" "}
-              <span className="bg-gradient-to-r from-urban-blue to-urban-gold bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-isano-blue to-isano-gold bg-clip-text text-transparent">
                 Airwaves
               </span>
             </h1>
@@ -195,7 +195,7 @@ export default function NotFoundPage() {
           >
             <motion.a
               href="/"
-              className="group inline-flex items-center gap-3 px-8 py-4 bg-urban-blue text-white rounded-2xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+              className="group inline-flex items-center gap-3 px-8 py-4 bg-isano-blue text-white rounded-2xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
               whileHover={{ scale: 1.05, y: -3 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -208,7 +208,7 @@ export default function NotFoundPage() {
             
             <motion.a
               href="/programs"
-              className="group inline-flex items-center gap-3 px-8 py-4 bg-white text-urban-blue border-2 border-urban-blue rounded-2xl font-semibold hover:bg-urban-blue hover:text-white transition-all duration-300"
+              className="group inline-flex items-center gap-3 px-8 py-4 bg-white text-isano-blue border-2 border-isano-blue rounded-2xl font-semibold hover:bg-isano-blue hover:text-white transition-all duration-300"
               whileHover={{ scale: 1.05, y: -3 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -240,7 +240,7 @@ export default function NotFoundPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.8 + index * 0.1 }}
               >
-                <item.icon size={24} className="text-urban-blue" />
+                <item.icon size={24} className="text-isano-blue" />
                 <span className="text-sm font-medium text-gray-700">{item.label}</span>
               </motion.a>
             ))}

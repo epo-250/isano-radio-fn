@@ -25,8 +25,8 @@ function MyApp({ Component, pageProps }: AppProps) {
     switch (router.pathname) {
       case "/about":
         return {
-          title: "About Isano Radio 92.0 FM | Rwanda's Original Voice of Urban Culture",
-          description: "Discover Isano Radio 92.0 FM - Rwanda's premier urban culture radio station broadcasting 24/7 from Kigali. Learn about our unique programming, reach, and audience.",
+          title: "About Isano Radio 92.0 FM | Rwanda's Original Voice of Isano Culture",
+          description: "Discover Isano Radio 92.0 FM - Rwanda's premier isano culture radio station broadcasting 24/7 from Kigali. Learn about our unique programming, reach, and audience.",
           url: `${defaultURL}/about`,
           image: "/images/footer-logo.png",
         };

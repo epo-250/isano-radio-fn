@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Chewy&display=swap');
 
 @layer base {
   html {
@@ -16,15 +18,15 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-urban-blue hover:bg-urban-blue-dark text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-urban-blue focus:ring-opacity-50;
+    @apply bg-isano-blue hover:bg-isano-blue-dark text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-isano-blue focus:ring-opacity-50;
   }
   
   .btn-secondary {
-    @apply bg-urban-gold hover:bg-urban-gold-dark text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-urban-gold focus:ring-opacity-50;
+    @apply bg-isano-gold hover:bg-isano-gold-dark text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-isano-gold focus:ring-opacity-50;
   }
   
   .btn-outline {
-    @apply border-2 border-urban-blue text-urban-blue hover:bg-urban-blue hover:text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-urban-blue focus:ring-opacity-50;
+    @apply border-2 border-isano-blue text-isano-blue hover:bg-isano-blue hover:text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-isano-blue focus:ring-opacity-50;
   }
   
   .card {
@@ -32,11 +34,11 @@
   }
   
   .gradient-bg {
-    @apply bg-gradient-to-r from-urban-blue to-urban-blue-dark;
+    @apply bg-gradient-to-r from-isano-blue to-isano-blue-dark;
   }
   
   .text-gradient {
-    @apply bg-gradient-to-r from-urban-blue to-urban-gold bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-isano-blue to-isano-gold bg-clip-text text-transparent;
   }
 }
 

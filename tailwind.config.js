@@ -8,14 +8,6 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'urban-blue': '#1E3A8A',        // main blue from logo
-        'urban-gold': '#FBBF24',        // yellow/gold text
-        'urban-blue-dark': '#1E40AF',   // darker blue shade
-        'urban-blue-light': '#3B82F6',  // lighter blue wave
-        'urban-gold-dark': '#D97706',   // deeper yellow
-        'urban-gold-light': '#FCD34D',  // lighter yellow
-        'urban-maroon': '#800000',      // extra brand color
-        'urban-maroon-dark': '#660000', // darker maroon
         'isano-blue': '#1E3A8A',        // main blue from logo
         'isano-gold': '#FBBF24',        // yellow/gold text
         'isano-blue-dark': '#1E40AF',   // darker blue shade
@@ -34,6 +26,7 @@ module.exports = {
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'indeterminate': 'indeterminate 1.2s linear infinite',
         'equalize': 'equalize 1.2s ease-in-out infinite',
+        'wave': 'wave 20s ease-in-out infinite',
       },
       keyframes: {
         fadeIn: {
@@ -51,6 +44,11 @@ module.exports = {
         equalize: {
           '0%, 100%': { transform: 'scaleY(0.4)' },
           '50%': { transform: 'scaleY(1)' },
+        },
+        wave: {
+          '0%': { transform: 'translateX(0) translateZ(0) scaleY(1)' },
+          '50%': { transform: 'translateX(-25%) translateZ(0) scaleY(0.95)' },
+          '100%': { transform: 'translateX(-50%) translateZ(0) scaleY(1)' },
         },
       },
     },

@@ -64,23 +64,23 @@ export default function ShowPage({ program, presenters }: ShowPageProps) {
         <meta property="og:url" content={seoData.url} />
         <meta property="og:title" content={seoData.title} />
         <meta property="og:description" content={seoData.description} />
-        <meta property="og:image" content={seoData.image.startsWith('http') ? seoData.image : `https://urbanradiofm.com${seoData.image}`} />
-        <meta property="og:image:secure_url" content={seoData.image.startsWith('http') ? seoData.image : `https://urbanradiofm.com${seoData.image}`} />
+        <meta property="og:image" content={seoData.image.startsWith('http') ? seoData.image : `https://isanoradiofm.com${seoData.image}`} />
+        <meta property="og:image:secure_url" content={seoData.image.startsWith('http') ? seoData.image : `https://isanoradiofm.com${seoData.image}`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={seoData.title} />
         <meta property="og:image:type" content="image/jpeg" />
-        <meta property="og:site_name" content="Urban Radio" />
+        <meta property="og:site_name" content="Isano Radio" />
         
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:url" content={seoData.url} />
         <meta name="twitter:title" content={seoData.title} />
         <meta name="twitter:description" content={seoData.description} />
-        <meta name="twitter:image" content={seoData.image.startsWith('http') ? seoData.image : `https://urbanradiofm.com${seoData.image}`} />
+        <meta name="twitter:image" content={seoData.image.startsWith('http') ? seoData.image : `https://isanoradiofm.com${seoData.image}`} />
         <meta name="twitter:image:alt" content={seoData.title} />
-        <meta name="twitter:site" content="@urbanradio106_7" />
-        <meta name="twitter:creator" content="@urbanradio106_7" />
+        <meta name="twitter:site" content="@isanoradio106_7" />
+        <meta name="twitter:creator" content="@isanoradio106_7" />
         
         {/* Article specific */}
         {seoData.section && <meta property="article:section" content={seoData.section} />}
@@ -219,7 +219,7 @@ export default function ShowPage({ program, presenters }: ShowPageProps) {
                       {program.tags.map((tag, index) => (
                         <motion.span
                           key={index}
-                          className="bg-urban-blue/10 text-urban-blue px-3 py-1 rounded-full text-sm font-medium"
+                          className="bg-isano-blue/10 text-isano-blue px-3 py-1 rounded-full text-sm font-medium"
                           initial={{ opacity: 0, scale: 0.8 }}
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ duration: 0.6, delay: 1.2 + (index * 0.1), ease: [0.16, 1, 0.3, 1] }}
@@ -250,16 +250,16 @@ export default function ShowPage({ program, presenters }: ShowPageProps) {
                       </h3>
                       <div className="space-y-3">
                         <div className="flex items-center space-x-3">
-                          <Calendar size={16} className="text-urban-blue" />
+                          <Calendar size={16} className="text-isano-blue" />
                           <span className="text-gray-700">{program.schedule.days.join(', ')}</span>
                         </div>
                         <div className="flex items-center space-x-3">
-                          <Clock size={16} className="text-urban-blue" />
+                          <Clock size={16} className="text-isano-blue" />
                           <span className="text-gray-700">{program.schedule.time}</span>
                         </div>
                         <div className="flex items-center space-x-3">
-                          <MapPin size={16} className="text-urban-blue" />
-                          <span className="text-gray-700">Urban Radio</span>
+                          <MapPin size={16} className="text-isano-blue" />
+                          <span className="text-gray-700">Isano Radio</span>
                         </div>
                       </div>
                     </div>
@@ -270,7 +270,7 @@ export default function ShowPage({ program, presenters }: ShowPageProps) {
                     <div className={`card p-6 text-white ${
                       isCurrentlyLive 
                         ? 'bg-gradient-to-br from-red-600 to-red-700' 
-                        : 'bg-gradient-to-br from-urban-blue to-urban-blue-dark'
+                        : 'bg-gradient-to-br from-isano-blue to-isano-blue-dark'
                     }`}>
                       <h3 className="text-xl font-semibold mb-4">
                         {isCurrentlyLive ? 'Live Now' : 'Listen Now'}
@@ -316,7 +316,7 @@ export default function ShowPage({ program, presenters }: ShowPageProps) {
                           <motion.button 
                             onClick={handlePlayClick}
                             disabled={isLoading}
-                            className={`btn-outline w-full border-white text-white hover:bg-white hover:text-urban-blue transition-colors ${
+                            className={`btn-outline w-full border-white text-white hover:bg-white hover:text-isano-blue transition-colors ${
                               isLoading ? 'opacity-50 cursor-not-allowed' : ''
                             }`}
                             whileHover={{ scale: 1.02 }}
@@ -330,7 +330,7 @@ export default function ShowPage({ program, presenters }: ShowPageProps) {
                             ) : (
                               <Radio className="inline mr-2" size={16} />
                             )}
-                            {isPlaying ? 'Pause Radio' : 'Listen to Urban Radio'}
+                            {isPlaying ? 'Pause Radio' : 'Listen to Isano Radio'}
                           </motion.button>
                         </div>
                       )}

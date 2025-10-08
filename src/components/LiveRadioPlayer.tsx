@@ -116,24 +116,24 @@ const LiveRadioPlayer: React.FC = () => {
 
 
   return (
-    <div className="bg-white border-b border-gray-200 shadow-sm relative z-50" role="region" aria-label="Live radio player">
+    <div className="bg-gradient-to-r from-isano-blue via-isano-blue-dark to-gray-900 border-b border-white/10 shadow-xl relative z-50" role="region" aria-label="Live radio player">
       <div className="max-w-6xl mx-auto">
         <div className="px-4 sm:px-6 lg:px-8 py-3">
           
-          {/* Mobile Layout - Compact & Clean */}
+          {/* Mobile Layout - Dark & Modern */}
           <div className="sm:hidden">
-            <div className="bg-white rounded-xl p-3 shadow-lg border border-gray-200 relative z-10">
+            <div className="bg-white/10 backdrop-blur-xl rounded-xl p-3 shadow-2xl border border-white/20 relative z-10">
               {/* Top Row: Status & Program Info */}
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
-                  <div className={`w-2 h-2 rounded-full ${radioStatus?.isStreamAvailable ? 'bg-red-500 animate-pulse' : 'bg-gray-400'}`}></div>
-                  <span className="text-gray-600 text-xs font-medium">LIVE</span>
+                  <div className={`w-2 h-2 rounded-full ${radioStatus?.isStreamAvailable ? 'bg-isano-gold animate-pulse shadow-lg shadow-isano-gold/50' : 'bg-gray-500'}`}></div>
+                  <span className="text-isano-gold text-xs font-bold uppercase tracking-wider">LIVE</span>
                 </div>
                 <div className="text-right min-w-0 flex-1 ml-3">
-                  <div className="text-gray-900 font-bold text-sm truncate">
+                  <div className="text-white font-bold text-sm truncate">
                     {isRadioStatusLoading ? "Loading..." : currentDisplay.title}
                   </div>
-                  <div className="text-gray-600 text-xs truncate">
+                  <div className="text-gray-300 text-xs truncate">
                     {isRadioStatusLoading ? "Loading..." : currentDisplay.presenters}
                   </div>
                 </div>
@@ -145,12 +145,12 @@ const LiveRadioPlayer: React.FC = () => {
                 <button
                   onClick={togglePlay}
                   disabled={isLoading || !radioStatus?.isStreamAvailable}
-                  className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
+                  className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl ${
                     !radioStatus?.isStreamAvailable 
-                      ? 'bg-gray-300 cursor-not-allowed text-gray-500' 
+                      ? 'bg-gray-600 cursor-not-allowed text-gray-400' 
                       : isPlaying 
-                        ? 'bg-red-500 hover:bg-red-600 text-white shadow-lg' 
-                        : 'bg-isano-blue hover:bg-isano-blue-dark text-white shadow-lg'
+                        ? 'bg-isano-gold hover:bg-isano-gold-light text-gray-900 shadow-isano-gold/50' 
+                        : 'bg-white/20 hover:bg-white/30 text-white border-2 border-white/40'
                   }`}
                 >
                   {isLoading ? (
@@ -166,7 +166,7 @@ const LiveRadioPlayer: React.FC = () => {
                 <div className="flex items-center gap-2 flex-1 max-w-32">
                   <button
                     onClick={toggleMute}
-                    className="text-gray-600 hover:text-gray-900 transition-colors"
+                    className="text-white/80 hover:text-white transition-colors"
                   >
                     {React.createElement(getVolumeIcon(), { size: 16 })}
                   </button>
@@ -176,11 +176,11 @@ const LiveRadioPlayer: React.FC = () => {
                       max={100}
                       value={isMuted ? 0 : volume}
                       onChange={handleVolumeChange}
-                      trackStyle={{ backgroundColor: '#1E3A8A', height: 3, borderRadius: 2 }}
-                      railStyle={{ backgroundColor: '#E5E7EB', height: 3, borderRadius: 2 }}
+                      trackStyle={{ backgroundColor: '#FBBF24', height: 3, borderRadius: 2 }}
+                      railStyle={{ backgroundColor: 'rgba(255, 255, 255, 0.2)', height: 3, borderRadius: 2 }}
                       handleStyle={{
-                        borderColor: '#1E3A8A',
-                        backgroundColor: '#1E3A8A',
+                        borderColor: '#FBBF24',
+                        backgroundColor: '#FBBF24',
                         width: 12,
                         height: 12,
                         marginTop: -4.5,
@@ -191,10 +191,10 @@ const LiveRadioPlayer: React.FC = () => {
 
                 {/* Next Program Info */}
                 <div className="text-right min-w-0 ml-2">
-                  <div className="text-gray-500 text-xs">
+                  <div className="text-gray-400 text-xs">
                     Next: {radioStatus?.timeUntilNext || "0min"}
                   </div>
-                  <div className="text-gray-700 text-xs font-medium truncate max-w-20">
+                  <div className="text-gray-200 text-xs font-medium truncate max-w-20">
                     {isRadioStatusLoading ? "Loading..." : nextDisplay.title}
                   </div>
                 </div>
@@ -204,28 +204,28 @@ const LiveRadioPlayer: React.FC = () => {
 
           {/* Error Display */}
           {error && (
-            <div className="mt-3 bg-red-50 border border-red-200 rounded-xl p-3 text-center">
-              <div className="flex items-center justify-center gap-2 text-red-600 text-sm">
+            <div className="mt-3 bg-red-900/30 border border-red-500/30 rounded-xl p-3 text-center backdrop-blur-sm">
+              <div className="flex items-center justify-center gap-2 text-red-300 text-sm">
                 <AlertCircle size={16} />
                 <span>{error}</span>
               </div>
             </div>
           )}
 
-          {/* Desktop Layout - Compact & Clean */}
-          <div className="hidden sm:flex items-center bg-white rounded-xl p-4 shadow-lg border border-gray-200 relative z-10">
+          {/* Desktop Layout - Dark & Modern */}
+          <div className="hidden sm:flex items-center bg-white/10 backdrop-blur-xl rounded-xl p-4 shadow-2xl border border-white/20 relative z-10">
             
             {/* Left: Status & Program Info */}
             <div className="flex items-center gap-4 flex-1 min-w-0">
               <div className="flex items-center gap-2">
-                <div className={`w-2 h-2 rounded-full ${radioStatus?.isStreamAvailable ? 'bg-red-500 animate-pulse' : 'bg-gray-400'}`}></div>
-                <span className="text-gray-600 text-xs font-medium">LIVE</span>
+                <div className={`w-2 h-2 rounded-full ${radioStatus?.isStreamAvailable ? 'bg-isano-gold animate-pulse shadow-lg shadow-isano-gold/50' : 'bg-gray-500'}`}></div>
+                <span className="text-isano-gold text-xs font-bold uppercase tracking-wider">LIVE</span>
               </div>
               <div className="min-w-0 flex-1">
-                <h3 className="text-gray-900 font-bold text-lg truncate">
+                <h3 className="text-white font-bold text-lg truncate">
                   {isRadioStatusLoading ? "Loading..." : currentDisplay.title}
                 </h3>
-                <p className="text-gray-600 text-sm truncate">
+                <p className="text-gray-300 text-sm truncate">
                   {isRadioStatusLoading ? "Loading..." : currentDisplay.presenters}
                 </p>
               </div>
@@ -236,12 +236,12 @@ const LiveRadioPlayer: React.FC = () => {
               <button
                 onClick={togglePlay}
                 disabled={isLoading || !radioStatus?.isStreamAvailable}
-                className={`w-16 h-16 rounded-full flex items-center justify-center transition-all duration-300 ${
+                className={`w-16 h-16 rounded-full flex items-center justify-center transition-all duration-300 shadow-2xl ${
                   !radioStatus?.isStreamAvailable 
-                    ? 'bg-gray-300 cursor-not-allowed text-gray-500' 
+                    ? 'bg-gray-600 cursor-not-allowed text-gray-400' 
                     : isPlaying 
-                      ? 'bg-red-500 hover:bg-red-600 text-white shadow-lg' 
-                      : 'bg-isano-blue hover:bg-isano-blue-dark text-white shadow-lg'
+                      ? 'bg-isano-gold hover:bg-isano-gold-light text-gray-900 shadow-isano-gold/50' 
+                      : 'bg-white/20 hover:bg-white/30 text-white border-2 border-white/40'
                 }`}
               >
                 {isLoading ? (
@@ -260,7 +260,7 @@ const LiveRadioPlayer: React.FC = () => {
               <div className="flex items-center gap-3">
                 <button
                   onClick={toggleMute}
-                  className="text-gray-600 hover:text-gray-900 transition-colors"
+                  className="text-white/80 hover:text-white transition-colors"
                 >
                   {React.createElement(getVolumeIcon(), { size: 18 })}
                 </button>
@@ -270,11 +270,11 @@ const LiveRadioPlayer: React.FC = () => {
                     max={100}
                     value={isMuted ? 0 : volume}
                     onChange={handleVolumeChange}
-                    trackStyle={{ backgroundColor: '#1E3A8A', height: 4, borderRadius: 2 }}
-                    railStyle={{ backgroundColor: '#E5E7EB', height: 4, borderRadius: 2 }}
+                    trackStyle={{ backgroundColor: '#FBBF24', height: 4, borderRadius: 2 }}
+                    railStyle={{ backgroundColor: 'rgba(255, 255, 255, 0.2)', height: 4, borderRadius: 2 }}
                     handleStyle={{
-                      borderColor: '#1E3A8A',
-                      backgroundColor: '#1E3A8A',
+                      borderColor: '#FBBF24',
+                      backgroundColor: '#FBBF24',
                       width: 14,
                       height: 14,
                       marginTop: -5,
@@ -285,10 +285,10 @@ const LiveRadioPlayer: React.FC = () => {
 
               {/* Next Program Info */}
               <div className="text-right min-w-0 flex-1">
-                <div className="text-gray-500 text-xs">
+                <div className="text-gray-400 text-xs">
                   Next: {radioStatus?.timeUntilNext || "0min"}
                 </div>
-                <div className="text-gray-700 text-sm font-medium truncate">
+                <div className="text-gray-200 text-sm font-medium truncate">
                   {isRadioStatusLoading ? "Loading..." : nextDisplay.title}
                 </div>
               </div>

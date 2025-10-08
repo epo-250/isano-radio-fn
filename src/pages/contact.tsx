@@ -17,7 +17,7 @@ export default function Contact() {
     {
       icon: Phone,
       title: "Call Us",
-      primary: "+250788609265",
+      primary: "+250788486744",
       secondary: "Request Line",
       color: "from-isano-blue to-isano-blue-dark"
     },
@@ -49,7 +49,7 @@ export default function Contact() {
       title: "Advertising & Sponsorship",
       description: "Reach 500K+ listeners with tailored advertising packages and sponsorship opportunities",
       email: "ads@isanoradio.rw",
-      phone: "+250788609265",
+      phone: "+250788486744",
       icon: MessageSquare,
       gradient: "from-isano-blue to-isano-blue-dark"
     },
@@ -57,7 +57,7 @@ export default function Contact() {
       title: "On-Air Requests & Dedications",
       description: "Send shoutouts, dedicate songs, or request your favorite tracks during live shows",
       email: "requests@isanoradio.rw",
-      phone: "+250788609265",
+      phone: "+250788486744",
       icon: Headphones,
       gradient: "from-isano-gold to-isano-gold-dark"
     },
@@ -65,7 +65,7 @@ export default function Contact() {
       title: "Artist Submissions",
       description: "Submit your music for airplay consideration. We support local talent and emerging artists",
       email: "music@isanoradio.rw",
-      phone: "+250788609265",
+      phone: "+250788486744",
       icon: Music,
       gradient: "from-pink-500 to-pink-600"
     },
@@ -73,7 +73,7 @@ export default function Contact() {
       title: "Partnerships & Collaborations",
       description: "Explore event partnerships, brand collaborations, and community initiatives with Isano Radio",
       email: "partnerships@isanoradio.rw",
-      phone: "+250788609265",
+      phone: "+250788486744",
       icon: Building,
       gradient: "from-purple-500 to-purple-600"
     },
@@ -82,15 +82,15 @@ export default function Contact() {
   const commonQuestions = [
     {
       q: "What's the best way to reach Isano Radio?",
-      a: "For fastest response, call our main line at +250788609265 during business hours (9AM-6PM). For non-urgent matters, email hello@isanoradio.rw"
+      a: "For fastest response, call our main line at +250788486744 during business hours (9AM-6PM). For non-urgent matters, email hello@isanoradio.rw"
     },
     {
       q: "How do I request a song on air?",
-      a: "Call our request line at +250788609265, send a WhatsApp message, or use our social media platforms. Requests are taken during live shows."
+      a: "Call our request line at +250788486744, send a WhatsApp message, or use our social media platforms. Requests are taken during live shows."
     },
     {
       q: "Can I advertise my business on Isano Radio?",
-      a: "Yes! Contact ads@isanoradio.rw or call +250788609265. We offer various packages from spot ads to sponsored segments."
+      a: "Yes! Contact ads@isanoradio.rw or call +250788486744. We offer various packages from spot ads to sponsored segments."
     },
     {
       q: "How do I submit my music for airplay?",

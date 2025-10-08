@@ -7,7 +7,7 @@ export default function Sitemap() {
 }
 
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
-  const baseUrl = 'https://urbanradiofm.com';
+  const baseUrl = 'https://isanoradiofm.com';
   const currentDate = new Date().toISOString().split('T')[0];
 
   // Static pages

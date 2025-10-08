@@ -53,7 +53,7 @@ export default function Layout({
       {/* Structured Data */}
       <RadioStationSchema
         name="Isano Radio 92.0 FM"
-        description="Rwanda's Original Voice of Urban Culture. Broadcasting 24/7 from Kigali across Rwandan territory, fusing local flavor with global energy for an unmistakably urban media experience."
+        description="Rwanda's Original Voice of Isano Culture. Broadcasting 24/7 from Kigali across Rwandan territory, fusing local flavor with global energy for an unmistakably isano media experience."
         url="https://isanoradiofm.com"
         logo="/icons/isano-radio-logo.png"
         address={{
@@ -64,7 +64,7 @@ export default function Layout({
           addressCountry: "Rwanda",
         }}
         contactPoint={{
-          telephone: "+250 788 609 265",
+          telephone: "+250 788 486 744",
           contactType: "Customer Service",
         }}
         sameAs={[

@@ -28,8 +28,8 @@ Isano Radio is a community-focused radio station website that showcases music, n
 ## 🎨 Design System
 
 ### Colors
-- **Primary Blue**: `#2A89C7` (Urban Blue)
-- **Secondary Gold**: `#F4BB3D` (Urban Gold)
+- **Primary Blue**: `#2A89C7` (Isano Blue)
+- **Secondary Gold**: `#F4BB3D` (Isano Gold)
 - **Dark Blue**: `#1e6b9a`
 - **Light Blue**: `#4a9fd4`
 - **Dark Gold**: `#e6a92e`
@@ -74,7 +74,7 @@ frontend/
 1. **Clone the repository**
    ```bash
    git clone <repository-url>
-   cd urban-radio/frontend
+   cd isano-radio/frontend
    ```
 
 2. **Install dependencies**
@@ -176,7 +176,7 @@ The live radio player in the header can be integrated with:
 ## 📞 Contact Information
 
 For questions about the website or radio station:
-- **Email**: info@urbanradiofm.com
+- **Email**: info@isanoradiofm.com
 - **Phone**: (+250) 784 811 494
 - **Address**: 123 Radio Street, Your City, ST 12345
 

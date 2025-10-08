@@ -1,43 +1,52 @@
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
-import { Youtube, Megaphone } from "lucide-react";
+import { Youtube, Megaphone, Newspaper, Play, ArrowUpRight } from "lucide-react";
 import lottie, { AnimationItem } from "lottie-web";
 import MotionWrapper from "./MotionWrapper";
 import StaggerContainer, { StaggerItem } from "./StaggerContainer";
 
 type Card = {
   title: string;
+  subtitle: string;
+  description: string;
   buttonLabel: string;
   buttonHref: string;
-  buttonVariant?: "blue" | "red";
   icon?: React.ComponentType<{ size?: number; className?: string }>;
-  // Placeholder for where a Lottie animation will live
-  // Provide a container id so you can later mount lottie-web into it if desired
+  bgPattern: string;
   animationId: string;
+  isExternal?: boolean;
 };
 
 const cards: Card[] = [
   {
-    title: "Deep and Exclusive\nupdates right on time.",
-    buttonLabel: "Read Urban  NEWS",
+    title: "News Hub",
+    subtitle: "Stay Informed",
+    description: "Breaking news, exclusive interviews, and deep-dive stories from Rwanda's cultural landscape",
+    buttonLabel: "Explore News",
     buttonHref: "/news",
-    buttonVariant: "blue",
+    icon: Newspaper,
+    bgPattern: "bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900",
     animationId: "lottie-news",
   },
   {
-    title: "Through our Lens,\nstay updated",
-    buttonLabel: "Watch Live",
-    buttonHref: "https://www.youtube.com/@urbanradio106.7fm",
+    title: "Live Studio",
+    subtitle: "Watch Now",
+    description: "Experience Isano Radio live from our Kigali studio with interactive shows and community engagement",
+    buttonLabel: "Join Live",
+    buttonHref: "https://www.youtube.com/@isanoradio92.0fm",
     icon: Youtube,
-    buttonVariant: "red",
+    bgPattern: "bg-gradient-to-br from-red-600 via-red-700 to-red-800",
     animationId: "lottie-live",
+    isExternal: true,
   },
   {
-    title: "Give your Organization\na boost with Radio Ads",
-    buttonLabel: "Radio Advert",
+    title: "Brand Amplifier",
+    subtitle: "Advertise",
+    description: "Reach Rwanda's most engaged audience with strategic radio campaigns that drive real results",
+    buttonLabel: "Start Campaign",
     buttonHref: "/advertise",
     icon: Megaphone,
-    buttonVariant: "blue",
+    bgPattern: "bg-gradient-to-br from-amber-600 via-amber-700 to-amber-800",
     animationId: "lottie-ads",
   },
 ];
@@ -53,7 +62,6 @@ const FeaturedCards: React.FC = () => {
       "lottie-ads": "/lottie/ads.json",
     };
 
-    // Small delay to ensure DOM elements are ready
     const timer = setTimeout(() => {
       Object.entries(sources).forEach(([id, path]) => {
         const container = refs.current[id];
@@ -89,33 +97,38 @@ const FeaturedCards: React.FC = () => {
 
   return (
     <MotionWrapper direction="up" duration={0.7} viewport={{ once: false, margin: "-100px" }}>
-      <section className="py-10 sm:py-14 pb-28 sm:pb-24">
-        <div className="max-w-6xl mx-auto px-6 sm:px-6 lg:px-8">
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 sm:gap-8" staggerDelay={0.3}>
-           {cards.map(({ title, buttonHref, buttonLabel, buttonVariant = "blue", icon: Icon, animationId }, idx) => (
-            <StaggerItem key={idx} direction="up">
-              <div className="relative w-[92%] sm:w-full max-w-[340px] mx-auto flex flex-col bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-visible h-[280px] sm:h-[320px] md:h-[340px] lg:h-[360px]">
-              {/* Wave overlay covering the top with rounded corners */}
-              <div className="absolute top-0 left-0 right-0 z-10 rounded-t-2xl overflow-hidden">
-                <svg
-                  className="w-full h-32 sm:h-36 md:h-40 lg:h-44"
-                  viewBox="0 0 100 20"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <path d="M0,0 L100,0 L100,12 C80,16 20,8 0,12 Z" className="fill-urban-blue" />
-                </svg>
+      <section className="py-20 sm:py-24 bg-black relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute inset-0" style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+          }} />
               </div>
 
-              {/* Title text overlay with more space */}
-              <div className="absolute top-0 left-0 right-0 z-20 px-4 sm:px-5 pt-4 sm:pt-5 pb-6 sm:pb-8">
-                <h4 className="text-xs sm:text-sm md:text-lg font-semibold leading-snug whitespace-pre-line text-white">
-                  {title}
-                </h4>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-20">
+            <div className="inline-block mb-4">
+              <span className="text-sm font-medium text-gray-400 tracking-wider uppercase">Platform</span>
+            </div>
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
+              Your Gateway to
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
+                Isano Culture
+              </span>
+            </h2>
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+              Three powerful ways to connect, engage, and grow with Rwanda&apos;s most influential radio platform
+            </p>
               </div>
 
-              {/* Content area with lottie animations */}
-              <div className="flex-1 relative pt-8 sm:pt-12 md:pt-16 px-4 flex items-center justify-center">
+          <StaggerContainer className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12" staggerDelay={0.15}>
+            {cards.map(({ title, subtitle, description, buttonHref, buttonLabel, icon: Icon, bgPattern, animationId, isExternal }, idx) => (
+              <StaggerItem key={idx} direction="up">
+                <div className="group relative">
+                  {/* Main Card */}
+                  <div className={`relative ${bgPattern} rounded-3xl p-8 lg:p-10 transition-all duration-700 group-hover:scale-105 group-hover:shadow-2xl group-hover:shadow-black/50 overflow-hidden`}>
+                    {/* Animated Background */}
+                    <div className="absolute inset-0 opacity-20 group-hover:opacity-30 transition-opacity duration-700">
                 <div
                   id={animationId}
                   ref={(el) => { 
@@ -123,30 +136,67 @@ const FeaturedCards: React.FC = () => {
                       refs.current[animationId] = el;
                     }
                   }}
-                  className="w-[85%] sm:w-[80%] md:w-[75%] h-[120px] sm:h-[160px] md:h-[180px] lg:h-[200px]"
+                        className="w-full h-full scale-150"
                 />
               </div>
 
-              {/* Button area - half outside the card */}
+                    {/* Content */}
+                    <div className="relative z-10">
+                      {/* Header */}
+                      <div className="flex items-start justify-between mb-8">
+                        <div>
+                          <div className="inline-block px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full mb-4">
+                            <span className="text-xs font-medium text-white/80 tracking-wider uppercase">{subtitle}</span>
+                          </div>
+                          <h3 className="text-2xl lg:text-3xl font-bold text-white mb-2">{title}</h3>
+                        </div>
+                        {Icon && (
+                          <div className="p-3 bg-white/10 backdrop-blur-sm rounded-2xl group-hover:bg-white/20 transition-colors duration-300">
+                            <Icon size={24} className="text-white" />
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Description */}
+                      <p className="text-gray-200 leading-relaxed mb-8 text-lg">
+                        {description}
+                      </p>
+
+                      {/* Button */}
               <Link
                 href={buttonHref}
-                target={buttonHref.startsWith('http') ? '_blank' : undefined}
-                rel={buttonHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-                className={`absolute left-1/2 -translate-x-1/2 -bottom-5 inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full font-semibold text-white transition-colors duration-200 shadow-md hover:shadow-lg overflow-hidden whitespace-nowrap ${
-                  buttonVariant === "red" ? "bg-red-600 hover:bg-red-700" : "bg-[#2A89C7] hover:bg-[#2378B0]"
-                }`}
-              >
-                <span className="relative z-10 inline-flex items-center gap-2 text-[11px] sm:text-sm whitespace-nowrap">
-                  {Icon ? <Icon size={18} className="opacity-95" /> : null}
-                  {buttonLabel}
-                </span>
-                {/* Decorative gold bubble (matches header advertise button style) */}
-                <span className="absolute -left-6 -bottom-4 w-10 h-10 bg-[#F4BB3D] rotate-[20.49deg] rounded-full" />
+                        target={isExternal ? '_blank' : undefined}
+                        rel={isExternal ? 'noopener noreferrer' : undefined}
+                        className="group/btn inline-flex items-center gap-3 bg-white/10 backdrop-blur-sm hover:bg-white/20 border border-white/20 hover:border-white/30 text-white px-6 py-3 rounded-2xl font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-white/10"
+                      >
+                        <span>{buttonLabel}</span>
+                        {isExternal ? (
+                          <ArrowUpRight size={16} className="transition-transform duration-300 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
+                        ) : (
+                          <Play size={16} className="transition-transform duration-300 group-hover/btn:translate-x-1" />
+                        )}
               </Link>
+                    </div>
+
+                    {/* Glow Effect */}
+                    <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-transparent via-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+                  </div>
+
+                  {/* Floating Elements */}
+                  <div className="absolute -top-4 -right-4 w-8 h-8 bg-white/10 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:animate-pulse" />
+                  <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-white/5 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-700 delay-100" />
               </div>
             </StaggerItem>
           ))}
           </StaggerContainer>
+
+          {/* Bottom CTA */}
+          <div className="text-center mt-20">
+            <div className="inline-flex items-center gap-2 text-gray-400 text-sm">
+              <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse" />
+              <span>Join 500K+ listeners across Rwanda</span>
+            </div>
+          </div>
         </div>
       </section>
     </MotionWrapper>

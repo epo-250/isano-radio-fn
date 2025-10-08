@@ -24,7 +24,7 @@ const TeamCard: React.FC<{ member: TeamMember }> = ({ member }) => {
   const getSocialIcon = (platform: string) => {
     switch (platform) {
       case 'facebook': return <Facebook size={16} />;
-      case 'x': return <span className="text-xs font-bold">𝕏</span>;
+      case 'x': return <Image src="/icons/x.svg" alt="X" width={16} height={16} />;
       case 'instagram': return <Instagram size={16} />;
       case 'linkedin': return <Linkedin size={16} />;
       case 'youtube': return <Youtube size={16} />;
@@ -75,7 +75,7 @@ const TeamCard: React.FC<{ member: TeamMember }> = ({ member }) => {
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-white text-urban-blue p-2 rounded-full hover:bg-urban-blue hover:text-white transition-colors duration-200 shadow-lg"
+                      className="bg-white text-isano-blue p-2 rounded-full hover:bg-isano-blue hover:text-white transition-colors duration-200 shadow-lg"
                       onClick={(e) => e.stopPropagation()}
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ opacity: 1, scale: 1 }}
@@ -91,10 +91,10 @@ const TeamCard: React.FC<{ member: TeamMember }> = ({ member }) => {
             </AnimatePresence>
           </div>
           <div className="text-center pt-3">
-            <h3 className="text-base font-semibold text-slate-900 group-hover:text-urban-blue transition-colors">
+            <h3 className="text-base font-semibold text-slate-900 group-hover:text-isano-blue transition-colors">
               {member.fullName}
             </h3>
-            <p className="text-sm text-urban-blue font-medium">{member.role}</p>
+            <p className="text-sm text-isano-blue font-medium">{member.role}</p>
           </div>
         </div>
       </motion.div>
@@ -148,7 +148,7 @@ const TeamCategoryCarousel: React.FC<TeamCategoryCarouselProps> = ({ title, memb
               viewport={{ once: true }}
               transition={{ duration: 1.0, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="text-urban-blue text-2xl md:text-3xl font-bold leading-tight">
+              <div className="text-isano-blue text-2xl md:text-3xl font-bold leading-tight">
                 <div>{title}</div>
               </div>
               <p className="mt-2 text-slate-600 hidden md:block">Meet our {title.toLowerCase()}.</p>
@@ -245,7 +245,7 @@ const TeamCategoryCarousel: React.FC<TeamCategoryCarouselProps> = ({ title, memb
                     <motion.button
                       key={i}
                       onClick={() => setPageIndex(i)}
-                      className={`w-2 h-2 rounded-full transition-colors ${i === pageIndex ? "bg-urban-blue" : "bg-urban-blue/50 hover:bg-urban-blue"}`}
+                      className={`w-2 h-2 rounded-full transition-colors ${i === pageIndex ? "bg-isano-blue" : "bg-isano-blue/50 hover:bg-isano-blue"}`}
                       role="tab"
                       aria-selected={i === pageIndex}
                       aria-label={`Go to page ${i + 1}`}

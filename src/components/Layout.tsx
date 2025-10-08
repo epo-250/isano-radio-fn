@@ -52,10 +52,10 @@ export default function Layout({
       
       {/* Structured Data */}
       <RadioStationSchema
-        name="Urban Radio 106.7 FM"
+        name="Isano Radio 92.0 FM"
         description="Rwanda's Original Voice of Urban Culture. Broadcasting 24/7 from Kigali across Rwandan territory, fusing local flavor with global energy for an unmistakably urban media experience."
-        url="https://urbanradiofm.com"
-        logo="/icons/urban-radio-logo.png"
+        url="https://isanoradiofm.com"
+        logo="/icons/isano-radio-logo.png"
         address={{
           streetAddress: "KICUKIRO SONATUBE",
           addressLocality: "Kigali",
@@ -69,13 +69,13 @@ export default function Layout({
         }}
         sameAs={[
           "https://www.facebook.com/profile.php?id=61577873453646",
-          "https://x.com/urbanradio106_7",
-          "https://www.instagram.com/urbanradio106.7",
-          "https://www.youtube.com/@urbanradio106.7fm",
-          "https://www.tiktok.com/@urbanradio106.7"
+          "https://x.com/isanoradio106_7",
+          "https://www.instagram.com/isanoradio92.0",
+          "https://www.youtube.com/@isanoradio92.0fm",
+          "https://www.tiktok.com/@isanoradio92.0"
         ]}
-        broadcastFrequency="FM 106.7"
-        broadcastChannel="106.7 FM"
+        broadcastFrequency="FM 92.0"
+        broadcastChannel="92.0 FM"
       />
       <WebsiteSchema />
       

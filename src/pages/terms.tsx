@@ -48,7 +48,7 @@ export default function Terms() {
         title={
           <>
             Terms of{" "}
-            <span className="text-urban-gold">Service</span>
+            <span className="text-isano-gold">Service</span>
           </>
         }
         description="Please read these terms and conditions carefully before using our services. These terms govern your use of Urban Radio's website, mobile applications, and services."
@@ -86,7 +86,7 @@ export default function Terms() {
                   transition={{ duration: 0.2 }}
                 >
                   <motion.h2 
-                    className="text-xl font-bold mb-4 text-urban-blue"
+                    className="text-xl font-bold mb-4 text-isano-blue"
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
@@ -136,7 +136,7 @@ export default function Terms() {
             </motion.p>
             <motion.a
               href="/contact"
-              className="inline-flex items-center px-6 py-3 bg-urban-blue text-white font-medium rounded-lg hover:bg-urban-blue-dark transition-colors duration-200"
+              className="inline-flex items-center px-6 py-3 bg-isano-blue text-white font-medium rounded-lg hover:bg-isano-blue-dark transition-colors duration-200"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
               transition={{ duration: 0.2 }}

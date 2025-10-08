@@ -49,6 +49,16 @@
     backdrop-filter: blur(10px);
   }
 
+  /* X icon color transitions for team page */
+  .social-icon-x {
+    filter: brightness(0) invert(1);
+    transition: filter 0.3s ease;
+  }
+  
+  a:hover .social-icon-x {
+    filter: brightness(0) invert(0);
+  }
+
   /* RC Slider Custom Styles */
   .rc-slider {
     position: relative;

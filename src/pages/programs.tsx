@@ -73,7 +73,7 @@ const WeeklySchedule: React.FC<{ programs: Program[] }> = ({ programs }) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.0, delay: 0.2 }}
             >
-              Weekly <span className="text-urban-gold">Schedule</span>
+              Weekly <span className="text-isano-gold">Schedule</span>
             </motion.h2>
             <motion.p 
               className="text-lg text-gray-600 max-w-2xl mx-auto mb-8"
@@ -87,7 +87,7 @@ const WeeklySchedule: React.FC<{ programs: Program[] }> = ({ programs }) => {
             {/* Live Player Indicator */}
             {currentLiveProgram && (
               <motion.div
-                className="inline-flex items-center bg-urban-gold text-white px-6 py-3 rounded-full shadow-lg mb-6"
+                className="inline-flex items-center bg-isano-gold text-white px-6 py-3 rounded-full shadow-lg mb-6"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.6, delay: 0.6 }}
@@ -115,7 +115,7 @@ const WeeklySchedule: React.FC<{ programs: Program[] }> = ({ programs }) => {
                   <motion.tr
                     key={program._id}
                     className={`hover:bg-gray-50 ${
-                      currentLiveProgram?._id === program._id ? 'bg-urban-gold/5' : ''
+                      currentLiveProgram?._id === program._id ? 'bg-isano-gold/5' : ''
                     }`}
                     initial={{ opacity: 0, x: -30 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -217,7 +217,7 @@ export default function Shows({ programs: initialPrograms }: ProgramsPageProps) 
         title={
           <>
             Our Radio{" "}
-            <span className="text-urban-gold">Shows</span>
+            <span className="text-isano-gold">Shows</span>
           </>
         }
         description="Discover our diverse lineup of shows featuring music, news, entertainment, and community content. From morning drive to late night grooves, we have something for everyone."
@@ -254,7 +254,7 @@ export default function Shows({ programs: initialPrograms }: ProgramsPageProps) 
 
       {/* CTA Section */}
       <MotionWrapper direction="up" duration={1.4} viewport={{ once: false, margin: "-50px" }}>
-        <section className="py-20 bg-gradient-to-r from-urban-blue to-urban-blue-dark text-white">
+        <section className="py-20 bg-gradient-to-r from-isano-blue to-isano-blue-dark text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.h2 
               className="text-3xl md:text-4xl font-bold mb-6"
@@ -278,13 +278,13 @@ export default function Shows({ programs: initialPrograms }: ProgramsPageProps) 
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.0, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
             >
-              <button className="bg-urban-gold text-white px-8 py-4 rounded-lg hover:bg-urban-gold/90 transition-colors flex items-center justify-center">
+              <button className="bg-isano-gold text-white px-8 py-4 rounded-lg hover:bg-isano-gold/90 transition-colors flex items-center justify-center">
                 <Play className="w-5 h-5 mr-2" />
                 Listen Live Now
               </button>
                 <Link
                   href="/team"
-                className="border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white hover:text-urban-blue transition-colors flex items-center justify-center"
+                className="border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white hover:text-isano-blue transition-colors flex items-center justify-center"
                 >
                 <Mic className="w-5 h-5 mr-2" />
                   Meet Our Team

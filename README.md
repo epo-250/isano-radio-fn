@@ -1,10 +1,10 @@
-# Urban Radio - Frontend
+# Isano Radio - Frontend
 
-A modern, SEO-optimized website for Urban Radio built with Next.js, TypeScript, and Tailwind CSS.
+A modern, SEO-optimized website for Isano Radio built with Next.js, TypeScript, and Tailwind CSS.
 
 ## 🎵 About
 
-Urban Radio is a community-focused radio station website that showcases music, news, and local content. The website features a live radio player, team profiles, advertising opportunities, and comprehensive contact information.
+Isano Radio is a community-focused radio station website that showcases music, news, and local content. The website features a live radio player, team profiles, advertising opportunities, and comprehensive contact information.
 
 ## ✨ Features
 

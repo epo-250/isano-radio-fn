@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Calendar, Clock, Play, Radio, Pause } from 'lucide-react';
+import { Calendar, Clock, Play, Radio, Pause, Volume2, Mic } from 'lucide-react';
 import { Program } from '../utils/api';
 import { useAudio } from '../contexts/AudioContext';
 import { getCategoryColor, getCategoryLabel, formatScheduleDaysCompact } from '../utils/programUtils';
@@ -40,33 +40,34 @@ const ProgramCard: React.FC<ProgramCardProps> = ({
   const isCurrentlyLive = currentLiveProgram?._id === program._id;
   const { isPlaying, isLoading, togglePlay } = useAudio();
 
-  // Days/category helpers centralized in utils
-
   // Default to showing badges in all variants unless explicitly disabled
   const shouldShowCategory = typeof showCategoryBadge === 'boolean' ? showCategoryBadge : true;
   const shouldShowLive = typeof showLiveBadge === 'boolean' ? showLiveBadge : true;
 
   const getCardClasses = () => {
-    const baseClasses = 'bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 group m-2 p-3 flex flex-col';
-    if (variant === 'slider') return `${baseClasses} hover:scale-105 ${className}`;
-    // Removed colored borders for a cleaner, more professional look
-    return `${baseClasses} ${className}`;
+    const baseClasses = 'relative rounded-3xl overflow-hidden transition-all duration-500 group cursor-pointer h-full flex flex-col';
+    
+    if (variant === 'showcase') {
+      return `${baseClasses} bg-white/20 backdrop-blur-2xl border border-white/30 shadow-2xl hover:shadow-3xl hover:scale-[1.02] ${className}`;
+    }
+    
+    return `${baseClasses} bg-white/15 backdrop-blur-xl border border-white/20 shadow-xl hover:shadow-2xl hover:scale-[1.01] ${className}`;
   };
 
   const getImageHeight = () => {
     switch (variant) {
-      case 'compact': return 'h-24';
-      case 'slider': return 'h-36';
-      case 'showcase': return 'h-48';
-      default: return 'h-36';
+      case 'compact': return 'h-32';
+      case 'slider': return 'h-48';
+      case 'showcase': return 'h-64';
+      default: return 'h-48';
     }
   };
 
   const getContentPadding = () => {
     switch (variant) {
-      case 'compact': return 'pt-2';
-      case 'showcase': return 'pt-6';
-      default: return 'pt-2';
+      case 'compact': return 'p-4';
+      case 'showcase': return 'p-6';
+      default: return 'p-5';
     }
   };
 
@@ -92,7 +93,6 @@ const ProgramCard: React.FC<ProgramCardProps> = ({
     if (!shouldAnimate) return {};
     
     if (useViewportAnimation) {
-      // Smooth viewport animation like FeaturedCards
       return {
         initial: { opacity: 0, y: 50 },
         whileInView: { opacity: 1, y: 0 },
@@ -107,7 +107,6 @@ const ProgramCard: React.FC<ProgramCardProps> = ({
         onAnimationComplete: animationDelay === 0 ? onAnimationComplete : undefined
       };
     } else {
-      // Immediate animation for pagination
       return {
         initial: { opacity: 0, y: 40 },
         animate: { opacity: 1, y: 0 },
@@ -128,53 +127,75 @@ const ProgramCard: React.FC<ProgramCardProps> = ({
       ? getAnimationProps()
       : {};
 
-  // If it's a showcase variant with animation, wrap in Link
   const content = (
     <CardContainer className={getCardClasses()} {...containerProps}>
-      {/* Decorative corner for showcase */}
-      {variant === 'showcase' && (
-        <motion.div 
-          className="pointer-events-none absolute -top-0.5 -right-0.5 w-8 h-8 bg-urban-gold rounded-bl-2xl"
-          style={{ transformOrigin: 'top right' }}
-          whileHover={{ scale: 1.15 }}
-          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        />
-      )}
+      {/* Radio Wave Background Effects */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Subtle wave patterns */}
+        <div className="absolute -top-10 -right-10 w-32 h-32 bg-gradient-to-br from-isano-gold/10 to-transparent rounded-full animate-pulse" 
+             style={{ animationDuration: '4s' }} />
+        <div className="absolute -bottom-10 -left-10 w-24 h-24 bg-gradient-to-br from-isano-blue/10 to-transparent rounded-full animate-pulse" 
+             style={{ animationDuration: '5s', animationDelay: '1s' }} />
+        
+        {/* Radio frequency lines */}
+        <div className="absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-transparent via-isano-gold/20 to-transparent animate-pulse" 
+             style={{ animationDuration: '6s' }} />
+      </div>
 
       {/* Program Banner Image */}
-      <div className={`relative ${getImageHeight()} bg-gradient-to-br from-gray-200 to-gray-300 rounded-xl overflow-hidden`}>
+      <div className={`relative ${getImageHeight()} overflow-hidden`}>
         <Image
           src={program.bannerImage || "/images/footer-logo.png"}
           alt={program.title}
-          width={400}
-          height={300}
-          className="w-full h-full object-cover"
+          fill
+          className="object-contain transition-transform duration-700 group-hover:scale-110"
           onError={(e) => {
             const target = e.target as HTMLImageElement;
             target.src = "/images/footer-logo.png";
           }}
         />
-        <div className="absolute inset-0 bg-black/10 group-hover:bg-black/5 transition-colors duration-300"></div>
         
-        {/* Category & Live in corners on image */}
+        {/* Glass overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+        
+        {/* Radio Station Effects */}
+        <div className="absolute inset-0 pointer-events-none">
+          {/* Signal strength indicator */}
+          <div className="absolute top-4 right-4 flex flex-col items-end gap-0.5">
+            <div className="w-1 bg-isano-gold/60 rounded-full animate-pulse" style={{ height: '6px', animationDelay: '0s' }} />
+            <div className="w-1 bg-isano-gold/80 rounded-full animate-pulse" style={{ height: '8px', animationDelay: '0.2s' }} />
+            <div className="w-1 bg-isano-gold/100 rounded-full animate-pulse" style={{ height: '10px', animationDelay: '0.4s' }} />
+          </div>
+
+          {/* Radio dial */}
+          <div className="absolute bottom-4 right-4 w-10 h-10 border-2 border-white/30 rounded-full flex items-center justify-center">
+            <div className="w-1 h-3 bg-white rounded-full transform rotate-12 animate-pulse" />
+            <div className="absolute inset-0 border border-white/20 rounded-full animate-ping" style={{ animationDuration: '3s' }} />
+          </div>
+        </div>
+        
+        {/* Category & Live badges */}
         {badgesPlacement === 'corners' && (
           <>
             {shouldShowCategory && (
-              <div className="absolute top-3 left-3">
-                <span className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-white ${getCategoryColor(program.category)}`}>
+              <div className="absolute top-4 left-4">
+                <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold text-white backdrop-blur-sm ${getCategoryColor(program.category)}`}>
                   {getCategoryLabel(program.category)}
                 </span>
               </div>
             )}
             {shouldShowLive && (
-              <div className="absolute top-3 right-3">
+              <div className="absolute top-4 left-1/2 transform -translate-x-1/2">
                 {isCurrentlyLive ? (
-                  <span className="inline-flex items-center gap-1 bg-red-600 text-white px-2.5 py-0.5 rounded-full text-[10px]">
-                    <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" /> LIVE
+                  <span className="inline-flex items-center gap-2 bg-red-500/90 backdrop-blur-sm text-white px-3 py-1 rounded-full text-xs font-bold">
+                    <span className="w-2 h-2 bg-white rounded-full animate-pulse" />
+                    LIVE NOW
                   </span>
                 ) : (
                   program.isLive && (
-                    <span className="inline-flex items-center bg-gray-600 text-white px-2.5 py-0.5 rounded-full text-[10px]">LIVE SHOW</span>
+                    <span className="inline-flex items-center bg-gray-600/90 backdrop-blur-sm text-white px-3 py-1 rounded-full text-xs font-bold">
+                      LIVE SHOW
+                    </span>
                   )
                 )}
               </div>
@@ -182,122 +203,160 @@ const ProgramCard: React.FC<ProgramCardProps> = ({
           </>
         )}
 
-        {/* Live Play Indicator (visual) */}
+        {/* Live Play Button */}
         {isCurrentlyLive && (
           <button
             onClick={handlePlayClick}
             disabled={isLoading}
-            className={`absolute bottom-3 right-3 w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg hover:bg-red-700 transition-colors ${
+            className={`absolute bottom-4 left-4 w-12 h-12 rounded-full bg-red-500/90 backdrop-blur-sm text-white flex items-center justify-center shadow-2xl hover:bg-red-600 transition-all duration-300 hover:scale-110 ${
               isLoading ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
             }`}
           >
             {isLoading ? (
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
             ) : isPlaying ? (
-              <Pause size={18} />
+              <Pause size={20} />
             ) : (
-              <Play size={18} />
+              <Play size={20} fill="currentColor" />
             )}
           </button>
         )}
-
       </div>
 
       {/* Program Content */}
-      <motion.div 
-        className={`${getContentPadding()} flex-1 flex flex-col justify-between min-h-[80px]`}
-        whileHover={variant === 'showcase' ? { scale: 1.005 } : undefined}
-        transition={{ duration: 0.2 }}
-      >
+      <div className={`${getContentPadding()} relative z-10 flex-1 flex flex-col`}>
+        {/* Title */}
         <h3 
-          className={`font-bold mb-1 group-hover:text-urban-blue transition-colors ${
-            variant === 'compact' ? 'text-base text-gray-900' : variant === 'showcase' ? 'text-xl text-urban-blue' : 'text-lg text-gray-900'
-          } line-clamp-1 leading-tight`}
+          className={`font-bold mb-3 group-hover:text-isano-blue transition-colors ${
+            variant === 'compact' ? 'text-lg text-gray-800' : 
+            variant === 'showcase' ? 'text-2xl text-gray-800' : 
+            'text-xl text-gray-800'
+          } line-clamp-2 leading-tight`}
           title={program.title}
         >
           {program.title}
         </h3>
 
-        {/* Category & Live below title when requested */}
+        {/* Category & Live below title */}
         {badgesPlacement === 'belowTitle' && (shouldShowCategory || shouldShowLive) && (
-          <div className="flex items-center gap-2 mb-1">
+          <div className="flex items-center gap-2 mb-3">
             {shouldShowCategory && (
-              <span className={`inline-block px-2 py-0.5 rounded-full text-[9px] font-semibold text-white ${getCategoryColor(program.category)}`}>
+              <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold text-white ${getCategoryColor(program.category)}`}>
                 {getCategoryLabel(program.category)}
               </span>
             )}
             {shouldShowLive && (
               isCurrentlyLive ? (
-                <span className="inline-flex items-center gap-1 bg-red-600 text-white px-2 py-0.5 rounded-full text-[9px]">
-                  <span className="w-1 h-1 bg-white rounded-full animate-pulse" /> LIVE
+                <span className="inline-flex items-center gap-2 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                  <span className="w-2 h-2 bg-white rounded-full animate-pulse" />
+                  LIVE NOW
                 </span>
               ) : (
                 program.isLive && (
-                  <span className="inline-flex items-center bg-gray-600 text-white px-2 py-0.5 rounded-full text-[9px]">LIVE SHOW</span>
+                  <span className="inline-flex items-center bg-gray-600 text-white px-3 py-1 rounded-full text-xs font-bold">
+                    LIVE SHOW
+                  </span>
                 )
               )
             )}
           </div>
         )}
         
+        {/* Presenters */}
         {showPresenters && presenters.length > 0 && (
+          <div className="flex items-center gap-2 mb-3">
+            <Mic size={16} className="text-isano-gold" />
           <div 
-            className="text-xs text-gray-600 mb-1 line-clamp-1 leading-tight"
+              className="text-sm text-gray-600 line-clamp-1 leading-tight"
             title={presenters.map(p => p.fullName).join(', ')}
           >
             {presenters.map(p => p.fullName).join(', ')}
           </div>
+          </div>
         )}
 
-        {variant !== 'compact' && variant !== 'showcase' && (
-          <>
-            <p className="text-gray-600 mb-3 line-clamp-2 text-sm">{program.description}</p>
-            <div className="flex items-center space-x-2 text-xs text-gray-500 mb-2">
-              <Calendar size={12} />
-              <span className="line-clamp-1" title={program.schedule.days.join(', ')}>{program.schedule.days.join(', ')}</span>
-            </div>
-            <div className="flex items-center space-x-2 text-xs text-gray-500 mb-3">
-              <Clock size={12} />
-              <span className="line-clamp-1" title={program.schedule.time}>{program.schedule.time}</span>
-            </div>
-          </>
+        {/* Description */}
+        {variant !== 'compact' && (
+          <p className="text-gray-600 mb-4 line-clamp-2 text-sm leading-relaxed">
+            {program.description}
+          </p>
         )}
 
+        {/* Schedule Info */}
+        {variant !== 'compact' && program.schedule && (
+          <div className="space-y-2 mb-4">
+            <div className="flex items-center gap-2 text-sm text-gray-600">
+              <Calendar size={14} className="text-isano-gold" />
+              <span className="line-clamp-1" title={formatScheduleDaysCompact(program.schedule.days)}>
+                {formatScheduleDaysCompact(program.schedule.days)}
+              </span>
+            </div>
+            <div className="flex items-center gap-2 text-sm text-gray-600">
+              <Clock size={14} className="text-isano-gold" />
+              <span className="line-clamp-1" title={program.schedule.time}>
+                {program.schedule.time}
+              </span>
+            </div>
+            </div>
+        )}
+
+        {/* Tags */}
         {showTags && variant !== 'showcase' && program.tags && program.tags.length > 0 && (
-          <div className="flex flex-wrap gap-1 mb-3">
+          <div className="flex flex-wrap gap-2 mb-4">
             {program.tags.slice(0, 3).map((tag, index) => (
-              <span key={index} className="bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full text-xs">{tag}</span>
+              <span key={index} className="bg-white/30 backdrop-blur-sm text-gray-700 px-3 py-1 rounded-full text-xs font-medium">
+                {tag}
+              </span>
             ))}
           </div>
         )}
 
+        {/* Action Buttons */}
         {variant !== 'showcase' && (
-          <div className="flex space-x-2 mt-auto">
-            <Link href={`/programs/${program.slug}`} className="flex-1 btn-primary text-center py-1.5 text-sm">View Details</Link>
+          <div className="flex gap-3 mt-auto pt-2">
+            <Link 
+              href={`/programs/${program.slug}`} 
+              className="flex-1 bg-isano-blue hover:bg-isano-blue-dark text-white font-bold py-3 px-4 rounded-xl text-center transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-isano-blue focus:ring-opacity-50"
+            >
+              View Details
+            </Link>
             {isCurrentlyLive ? (
               <button 
                 onClick={handlePlayClick}
                 disabled={isLoading}
-                className={`btn-secondary px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white transition-colors ${
+                className={`bg-red-500 hover:bg-red-600 text-white px-4 py-3 rounded-xl transition-all duration-300 hover:scale-105 flex items-center justify-center ${
                   isLoading ? 'opacity-50 cursor-not-allowed' : ''
                 }`}
               >
                 {isLoading ? (
-                  <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                 ) : isPlaying ? (
-                  <Pause size={14} />
+                  <Pause size={18} />
                 ) : (
-                  <Play size={14} />
+                  <Play size={18} fill="currentColor" />
                 )}
               </button>
             ) : (
-              <button className="btn-outline px-3 py-1.5 border-gray-300 text-gray-600 hover:bg-gray-50">
-                <Radio size={14} />
+              <button className="bg-white/30 backdrop-blur-sm hover:bg-white/40 text-gray-700 px-4 py-3 rounded-xl transition-all duration-300 hover:scale-105 flex items-center justify-center">
+                <Radio size={18} />
               </button>
             )}
           </div>
         )}
-      </motion.div>
+
+        {/* Showcase variant - Full card clickable */}
+        {variant === 'showcase' && (
+          <div className="flex items-center justify-between mt-auto pt-2">
+            <div className="flex items-center gap-2 text-sm text-gray-600">
+              <Volume2 size={16} className="text-isano-gold" />
+              <span>Click to explore</span>
+            </div>
+            <div className="w-8 h-8 bg-isano-gold/20 rounded-full flex items-center justify-center">
+              <Play size={16} className="text-isano-gold" />
+            </div>
+          </div>
+        )}
+      </div>
     </CardContainer>
   );
 

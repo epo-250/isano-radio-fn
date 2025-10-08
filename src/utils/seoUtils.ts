@@ -19,7 +19,7 @@ export function generateProgramSEO(program: Program): SEOData {
   const presenterNames = program.presenters
     ?.map(p => p.fullName || `${p.firstName || ''} ${p.lastName || ''}`.trim())
     .filter(name => name)
-    .join(', ') || 'Urban Radio Team';
+    .join(', ') || 'Isano Radio Team';
 
   const schedule = program.schedule?.time 
     ? ` (${program.schedule.time})` 
@@ -30,14 +30,14 @@ export function generateProgramSEO(program: Program): SEOData {
                    '/images/footer-logo.png';
 
   return {
-    title: `${program.title} | Urban Radio 106.7 FM`,
-    description: `${program.description || `Tune in to ${program.title} on Urban Radio 106.7 FM.`} Hosted by ${presenterNames}.${schedule}`,
+    title: `${program.title} | Isano Radio 92.0 FM`,
+    description: `${program.description || `Tune in to ${program.title} on Isano Radio 92.0 FM.`} Hosted by ${presenterNames}.${schedule}`,
     url: `${BASE_URL}/programs/${program.slug}`,
     image: imageUrl,
     type: 'article',
     section: 'Radio Programs',
     tags: [
-      'Urban Radio',
+      'Isano Radio',
       program.title,
       program.category,
       'Radio Program',
@@ -50,17 +50,17 @@ export function generateProgramSEO(program: Program): SEOData {
 
 export function generateTeamMemberSEO(member: TeamMember): SEOData {
   const role = member.role || 'Team Member';
-  const bio = member.bio || `Meet ${member.fullName}, ${role} at Urban Radio 106.7 FM.`;
+  const bio = member.bio || `Meet ${member.fullName}, ${role} at Isano Radio 92.0 FM.`;
 
   return {
-    title: `${member.fullName} | ${role} | Urban Radio`,
+    title: `${member.fullName} | ${role} | Isano Radio`,
     description: bio,
     url: `${BASE_URL}/team/${member.slug}`,
     image: member.image || '/images/footer-logo.png',
     type: 'profile',
     section: 'Team',
     tags: [
-      'Urban Radio',
+      'Isano Radio',
       member.fullName,
       role,
       'Team Member',
@@ -73,13 +73,13 @@ export function generateTeamMemberSEO(member: TeamMember): SEOData {
 
 export function generateHomePageSEO(): SEOData {
   return {
-    title: "Urban Radio 106.7 FM - Rwanda's Original Voice of Urban Culture",
-    description: "Urban Radio 106.7 FM brings you the best in music, news, and community content. Listen live, discover new artists, and stay connected with your community through our diverse programming.",
+    title: "Isano Radio 92.0 FM - Rwanda's Original Voice of Urban Culture",
+    description: "Isano Radio 92.0 FM brings you the best in music, news, and community content. Listen live, discover new artists, and stay connected with your community through our diverse programming.",
     url: BASE_URL,
     image: '/images/footer-logo.png',
     type: 'website',
     tags: [
-      'Urban Radio',
+      'Isano Radio',
       'Music',
       'Community Radio',
       'Live Streaming',

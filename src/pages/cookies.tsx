@@ -54,7 +54,7 @@ export default function Cookies() {
         title={
           <>
             Cookie{" "}
-            <span className="text-urban-gold">Policy</span>
+            <span className="text-isano-gold">Policy</span>
           </>
         }
         description="We use cookies and similar technologies to enhance your browsing experience, analyze site traffic, and personalize content. Learn more about how we use cookies and how you can control them."
@@ -130,7 +130,7 @@ export default function Cookies() {
                     transition={{ duration: 0.2 }}
                   >
                     <motion.h3 
-                      className="text-lg font-bold mb-3 text-urban-blue"
+                      className="text-lg font-bold mb-3 text-isano-blue"
                       initial={{ opacity: 0, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
@@ -158,7 +158,7 @@ export default function Cookies() {
                       <ul className="text-xs text-gray-500 space-y-1">
                         {type.examples.map((example, idx) => (
                           <li key={idx} className="flex items-center">
-                            <span className="w-1.5 h-1.5 bg-urban-blue rounded-full mr-2"></span>
+                            <span className="w-1.5 h-1.5 bg-isano-blue rounded-full mr-2"></span>
                             {example}
                           </li>
                         ))}
@@ -208,7 +208,7 @@ export default function Cookies() {
                       {item.description}
                     </motion.p>
                     <motion.p 
-                      className="text-urban-blue text-sm font-medium"
+                      className="text-isano-blue text-sm font-medium"
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
@@ -250,7 +250,7 @@ export default function Cookies() {
             </motion.p>
             <motion.a
               href="/contact"
-              className="inline-flex items-center px-6 py-3 bg-urban-blue text-white font-medium rounded-lg hover:bg-urban-blue-dark transition-colors duration-200"
+              className="inline-flex items-center px-6 py-3 bg-isano-blue text-white font-medium rounded-lg hover:bg-isano-blue-dark transition-colors duration-200"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
               transition={{ duration: 0.2 }}

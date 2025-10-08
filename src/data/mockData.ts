@@ -1,4 +1,4 @@
-// Mock data for Urban Radio with relationships between team members and programs
+// Mock data for Isano Radio with relationships between team members and programs
 
 export interface SocialLinks {
   facebook?: string;
@@ -71,7 +71,7 @@ export const teamMembers: TeamMember[] = [
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face",
       "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face"
     ],
-    email: "lisa@urbanradiofm.com",
+    email: "lisa@isanoradiofm.com",
     phone: "(+250) 123-4567",
     social: {
       facebook: "https://facebook.com/lisarodriguez",
@@ -100,7 +100,7 @@ export const teamMembers: TeamMember[] = [
     additionalImages: [
       "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&crop=face"
     ],
-    email: "joy@urbanradiofm.com",
+    email: "joy@isanoradiofm.com",
     phone: "(+250) 123-4568",
     social: {
       facebook: "https://facebook.com/joymignonne",
@@ -125,7 +125,7 @@ export const teamMembers: TeamMember[] = [
     category: "presenter",
     bio: "Jado keeps our community informed with the latest local news, weather, and community updates during the evening hours. His deep voice and authoritative delivery make him a trusted source for information.",
     image: "/images/max.png",
-    email: "jado@urbanradiofm.com",
+    email: "jado@isanoradiofm.com",
     phone: "(+250) 123-4569",
     social: {
       facebook: "https://facebook.com/jamesthompson",
@@ -153,7 +153,7 @@ export const teamMembers: TeamMember[] = [
       "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=400&fit=crop&crop=face",
       "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop&crop=face"
     ],
-    email: "william@urbanradiofm.com",
+    email: "william@isanoradiofm.com",
     phone: "(+250) 123-4570",
     social: {
       facebook: "https://facebook.com/sarahjohnson",
@@ -177,7 +177,7 @@ export const teamMembers: TeamMember[] = [
     category: "presenter",
     bio: "David takes over the late night hours with smooth jazz, R&B, and soul music, creating the perfect atmosphere for late-night listeners. His show is a favorite among night owls.",
     image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop&crop=face",
-    email: "david@urbanradiofm.com",
+    email: "david@isanoradiofm.com",
     phone: "(+250) 123-4571",
     social: {
       facebook: "https://facebook.com/davidkim",
@@ -202,7 +202,7 @@ export const teamMembers: TeamMember[] = [
     category: "presenter",
     bio: "Emma brings energy and excitement to weekend programming, hosting special events and featuring local talent showcases. She's our go-to person for weekend entertainment.",
     image: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&h=400&fit=crop&crop=face",
-    email: "emma@urbanradiofm.com",
+    email: "emma@isanoradiofm.com",
     phone: "(+250) 123-4572",
     social: {
       facebook: "https://facebook.com/emmawilson",
@@ -227,7 +227,7 @@ export const teamMembers: TeamMember[] = [
     category: "management",
     bio: "Maria oversees all station operations, ensuring smooth day-to-day functioning and strategic growth. She brings 20+ years of media management experience.",
     image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop&crop=face",
-    email: "maria@urbanradiofm.com",
+    email: "maria@isanoradiofm.com",
     phone: "(+250) 123-4573",
     social: {
       linkedin: "https://linkedin.com/in/mariagarcia",
@@ -250,7 +250,7 @@ export const teamMembers: TeamMember[] = [
     category: "management",
     bio: "Robert manages programming strategy and content development, ensuring we deliver the best possible experience for our listeners.",
     image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop&crop=face",
-    email: "robert@urbanradiofm.com",
+    email: "robert@isanoradiofm.com",
     phone: "(+250) 123-4574",
     social: {
       linkedin: "https://linkedin.com/in/robertmartinez"
@@ -272,7 +272,7 @@ export const teamMembers: TeamMember[] = [
     category: "technical",
     bio: "Alex ensures our technical infrastructure runs smoothly, maintaining broadcast quality and implementing new technologies.",
     image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face",
-    email: "alex@urbanradiofm.com",
+    email: "alex@isanoradiofm.com",
     phone: "(+250) 123-4575",
     social: {
       linkedin: "https://linkedin.com/in/alexwong"
@@ -294,7 +294,7 @@ export const teamMembers: TeamMember[] = [
     category: "technical",
     bio: "Jessica manages all production aspects, from recording to post-production, ensuring high-quality audio output.",
     image: "https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=400&h=400&fit=crop&crop=face",
-    email: "jessica@urbanradiofm.com",
+    email: "jessica@isanoradiofm.com",
     phone: "(+250) 123-4576",
     social: {
       facebook: "https://facebook.com/jessicabrown",
@@ -365,8 +365,8 @@ export const programs: Program[] = [
   },
   {
     id: "prog-003",
-    slug: "urban-sport",
-    title: "Urban Sport",
+    slug: "isano-sport",
+    title: "Isano Sport",
     description: "Stay informed with the latest news, weather, and community updates during your commute.",
     longDescription: "James Thompson keeps you informed during your afternoon commute with comprehensive news coverage, weather updates, and community stories. Afternoon Drive combines the latest local and national news with traffic updates to help you navigate your journey home. James's authoritative voice and journalistic integrity make him a trusted source for information. The show includes regular segments like 'News at the Top of the Hour', 'Weather Watch', and 'Community Calendar'.",
     bannerImage: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&h=400&fit=crop",

@@ -14,69 +14,70 @@ const Header: React.FC = () => {
   const navigation = [
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },
-    { name: "All Shows", href: "/programs" },
+    { name: "Programs", href: "/programs" },
     { name: "Team", href: "/team" },
-    { name: "Contact Us", href: "/contact" },
+    { name: "Contact", href: "/contact" },
   ];
-
-  // Social links removed from header to reduce unused code
 
   const closeMenu = () => {
     setIsMenuOpen(false);
   };
 
   return (
-    <header className="bg-white shadow-lg sticky top-0 z-50">
+    <header className="sticky top-0 z-[60] bg-white shadow-md">
       {/* Live Radio Player */}
       <LiveRadioPlayer />
 
       {/* Main Navigation */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center py-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center">
+          <Link href="/" className="flex-shrink-0">
             <Image
               src="/logo.svg"
-              alt="Urban Radio Logo"
-              width={48}
+              alt="Isano Radio"
+              width={160}
               height={48}
-              className="h-12 w-52"
+              className="h-11 w-auto"
+              priority
             />
           </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={`text-gray-700 hover:text-urban-blue font-medium transition-colors ${
-                  router.pathname === item.href ? "text-urban-blue" : ""
-                }`}
-              >
-                {item.name}
-              </Link>
-            ))}
-          </nav>
-
-          {/* Advertise with Us Button */}
-          <div className="hidden md:flex items-center">
+            {navigation.map((item) => {
+              const isActive = router.pathname === item.href;
+              
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className={`text-base font-semibold transition-colors duration-200 ${
+                    isActive 
+                      ? "text-isano-blue" 
+                      : "text-gray-800 hover:text-isano-blue"
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
+            
             <Link
               href="/advertise"
-              className="relative bg-[#2A89C7] hover:bg-[#2378B0] text-white font-bold text-base px-6 py-3 rounded-3xl transition-colors duration-200 shadow-md hover:shadow-lg overflow-hidden"
+              className="ml-4 bg-isano-gold hover:bg-isano-gold-dark text-gray-900 font-bold px-6 py-2.5 rounded-full transition-all duration-200 shadow-sm hover:shadow-md"
             >
-              <span className="relative z-10">Advertise on Urban</span>
-              {/* Decorative yellow element - curved into button at bottom */}
-              <div className="absolute -left-12 -bottom-12 w-20 h-20 bg-[#F4BB3D] transform rotate-[20.49deg] rounded-full"></div>
+              Advertise
             </Link>
-          </div>
+          </nav>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden text-gray-700 hover:text-urban-blue"
+            className="md:hidden p-2 text-gray-800 hover:text-isano-blue"
+            aria-label="Toggle menu"
           >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
         </div>
       </div>
@@ -85,38 +86,39 @@ const Header: React.FC = () => {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
             className="md:hidden bg-white border-t border-gray-200"
           >
-            <div className="px-4 py-6 space-y-4">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={closeMenu}
-                  className={`block text-lg font-medium transition-colors ${
-                    router.pathname === item.href
-                      ? "text-urban-blue"
-                      : "text-gray-700 hover:text-urban-blue"
-                  }`}
-                >
-                  {item.name}
-                </Link>
-              ))}
+            <div className="px-4 py-4 space-y-2">
+              {navigation.map((item) => {
+                const isActive = router.pathname === item.href;
+                
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    onClick={closeMenu}
+                    className={`block px-4 py-3 rounded-lg font-semibold transition-colors ${
+                      isActive
+                        ? "bg-isano-blue text-white"
+                        : "text-gray-800 hover:bg-gray-100"
+                    }`}
+                  >
+                    {item.name}
+                  </Link>
+                );
+              })}
 
-              {/* Mobile Advertise Button */}
-              <div className="pt-4 border-t border-gray-200">
-                <Link
-                  href="/advertise"
-                  onClick={closeMenu}
-                  className="relative inline-block bg-[#2A89C7] hover:bg-[#2378B0] text-white font-bold text-base px-6 py-3 rounded-3xl transition-colors duration-200 shadow-md hover:shadow-lg overflow-hidden"
-                >
-                  <span className="relative z-10">Advertise with Us</span>
-                  <div className="absolute -left-4 -bottom-2 w-12 h-12 bg-[#F4BB3D] transform rotate-[20.49deg] rounded-full"></div>
-                </Link>
-              </div>
+              <Link
+                href="/advertise"
+                onClick={closeMenu}
+                className="block mt-4 bg-isano-gold text-gray-900 font-bold px-4 py-3 rounded-lg text-center"
+              >
+                Advertise
+              </Link>
             </div>
           </motion.div>
         )}
@@ -125,4 +127,4 @@ const Header: React.FC = () => {
   );
 };
 
-export default Header; 
+export default Header;

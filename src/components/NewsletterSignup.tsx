@@ -41,7 +41,7 @@ export default function NewsletterSignup() {
 
   return (
     <motion.div 
-      className="bg-urban-blue rounded-2xl p-6 sm:p-8 text-white max-w-6xl mx-auto"
+      className="bg-isano-blue rounded-2xl p-6 sm:p-8 text-white max-w-6xl mx-auto"
       initial={{ opacity: 0, scale: 0.95 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: false, margin: "-100px" }}
@@ -77,7 +77,7 @@ export default function NewsletterSignup() {
             <button
               onClick={handleSubmit}
               disabled={isSubmitting}
-              className="bg-urban-gold hover:bg-urban-gold-dark text-urban-blue rounded-full transition-colors duration-200 flex-shrink-0 h-10 w-10 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
+              className="bg-isano-gold hover:bg-isano-gold-dark text-isano-blue rounded-full transition-colors duration-200 flex-shrink-0 h-10 w-10 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
               aria-label="Subscribe"
             >
               <SendHorizontal size={18} />

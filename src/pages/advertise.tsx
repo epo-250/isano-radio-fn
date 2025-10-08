@@ -136,7 +136,7 @@ const AdvertisePage: React.FC = () => {
               <button className="btn-secondary text-lg px-8 py-4">
                 Get Started Today
               </button>
-              <button className="btn-outline text-lg px-8 py-4 border-white text-white hover:bg-white hover:text-urban-blue">
+              <button className="btn-outline text-lg px-8 py-4 border-white text-white hover:bg-white hover:text-isano-blue">
                 View Media Kit
               </button>
             </div>
@@ -150,23 +150,23 @@ const AdvertisePage: React.FC = () => {
           >
             <div className="bg-white/10 backdrop-blur rounded-2xl p-8 border border-white/20">
               <div className="text-center">
-                <Megaphone size={80} className="mx-auto mb-6 text-urban-gold" />
+                <Megaphone size={80} className="mx-auto mb-6 text-isano-gold" />
                 <h3 className="text-2xl font-bold mb-4">Why Choose Radio?</h3>
                 <div className="space-y-4 text-left">
                   <div className="flex items-center space-x-3">
-                    <CheckCircle size={20} className="text-urban-gold" />
+                    <CheckCircle size={20} className="text-isano-gold" />
                     <span>High engagement rates</span>
                   </div>
                   <div className="flex items-center space-x-3">
-                    <CheckCircle size={20} className="text-urban-gold" />
+                    <CheckCircle size={20} className="text-isano-gold" />
                     <span>Local community reach</span>
                   </div>
                   <div className="flex items-center space-x-3">
-                    <CheckCircle size={20} className="text-urban-gold" />
+                    <CheckCircle size={20} className="text-isano-gold" />
                     <span>Cost-effective advertising</span>
                   </div>
                   <div className="flex items-center space-x-3">
-                    <CheckCircle size={20} className="text-urban-gold" />
+                    <CheckCircle size={20} className="text-isano-gold" />
                     <span>Trusted medium</span>
                   </div>
                 </div>
@@ -189,7 +189,7 @@ const AdvertisePage: React.FC = () => {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="text-center"
               >
-                <div className="text-3xl md:text-4xl font-bold mb-2 text-urban-blue">
+                <div className="text-3xl md:text-4xl font-bold mb-2 text-isano-blue">
                   {stat.number}
                 </div>
                 <div className="text-gray-600 font-medium">
@@ -230,7 +230,7 @@ const AdvertisePage: React.FC = () => {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="card p-6 text-center"
               >
-                <benefit.icon size={48} className="mx-auto mb-4 text-urban-blue" />
+                <benefit.icon size={48} className="mx-auto mb-4 text-isano-blue" />
                 <h3 className="text-xl font-semibold mb-3 text-gray-900">
                   {benefit.title}
                 </h3>
@@ -270,8 +270,8 @@ const AdvertisePage: React.FC = () => {
             className="bg-white rounded-2xl shadow-xl p-8 md:p-12 text-center"
           >
             <div className="mb-8">
-              <div className="inline-flex items-center justify-center w-20 h-20 bg-urban-blue/10 rounded-full mb-6">
-                <FileText size={40} className="text-urban-blue" />
+              <div className="inline-flex items-center justify-center w-20 h-20 bg-isano-blue/10 rounded-full mb-6">
+                <FileText size={40} className="text-isano-blue" />
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4">
                 Urban Radio Rate Card 2024
@@ -286,7 +286,7 @@ const AdvertisePage: React.FC = () => {
               <a
                 href="/docs/UR-Rate-Card.pdf"
                 download="UR-Rate-Card.pdf"
-                className="inline-flex items-center space-x-3 bg-urban-blue hover:bg-[#2378B0] text-white font-semibold px-8 py-4 rounded-xl transition-colors duration-200 shadow-lg hover:shadow-xl"
+                className="inline-flex items-center space-x-3 bg-isano-blue hover:bg-[#2378B0] text-white font-semibold px-8 py-4 rounded-xl transition-colors duration-200 shadow-lg hover:shadow-xl"
               >
                 <Download size={20} />
                 <span>Download Rate Card (PDF)</span>
@@ -358,7 +358,7 @@ const AdvertisePage: React.FC = () => {
                     value={formData.name}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-urban-blue focus:border-transparent transition-colors"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-isano-blue focus:border-transparent transition-colors"
                     placeholder="Your full name"
                   />
                 </div>
@@ -373,7 +373,7 @@ const AdvertisePage: React.FC = () => {
                     value={formData.company}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-urban-blue focus:border-transparent transition-colors"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-isano-blue focus:border-transparent transition-colors"
                     placeholder="Your company name"
                   />
                 </div>
@@ -391,7 +391,7 @@ const AdvertisePage: React.FC = () => {
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-urban-blue focus:border-transparent transition-colors"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-isano-blue focus:border-transparent transition-colors"
                     placeholder="your.email@company.com"
                   />
                 </div>
@@ -406,7 +406,7 @@ const AdvertisePage: React.FC = () => {
                     value={formData.phone}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-urban-blue focus:border-transparent transition-colors"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-isano-blue focus:border-transparent transition-colors"
                     placeholder="(250) 1234-5678"
                   />
                 </div>
@@ -422,7 +422,7 @@ const AdvertisePage: React.FC = () => {
                   value={formData.budget}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-urban-blue focus:border-transparent transition-colors"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-isano-blue focus:border-transparent transition-colors"
                 >
                   <option value="">Select your budget range</option>
                   <option value="under-500">Under RWF 650,000</option>
@@ -443,7 +443,7 @@ const AdvertisePage: React.FC = () => {
                   value={formData.message}
                   onChange={handleInputChange}
                   rows={4}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-urban-blue focus:border-transparent transition-colors resize-none"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-isano-blue focus:border-transparent transition-colors resize-none"
                   placeholder="Describe your business, target audience, and advertising objectives..."
                 />
               </div>

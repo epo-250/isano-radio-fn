@@ -39,7 +39,7 @@ const ProgramSlider: React.FC<ProgramSliderProps> = ({ activePrograms, currentLi
 
   return (
     <MotionWrapper direction="up" duration={1.5} viewport={{ once: false, margin: "-100px" }}>
-      <section className="py-20 bg-urban-gold">
+      <section className="py-20 bg-gray-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
          {/* Mobile: vertical list of all shows */}
          <div className="md:hidden">

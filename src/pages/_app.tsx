@@ -14,10 +14,10 @@ function MyApp({ Component, pageProps }: AppProps) {
   const [logos, setLogos] = useState<Logo[]>([]);
   
   // default SEO props
-  const defaultTitle = "Urban Radio - Your Voice, Your Music, Your Community";
+  const defaultTitle = "Isano Radio - Your Voice, Your Music, Your Community";
   const defaultDescription =
-    "Urban Radio brings you the best in music, news, and community content. Listen live, discover new artists, and stay connected with your community through our diverse programming.";
-  const defaultURL = "https://urbanradiofm.com";
+    "Isano Radio brings you the best in music, news, and community content. Listen live, discover new artists, and stay connected with your community through our diverse programming.";
+  const defaultURL = "https://isanoradiofm.com";
   const defaultImage = "/images/footer-logo.png";
 
   // Memoize page-specific SEO overrides to prevent unnecessary re-renders
@@ -25,70 +25,70 @@ function MyApp({ Component, pageProps }: AppProps) {
     switch (router.pathname) {
       case "/about":
         return {
-          title: "About Urban Radio 106.7 FM | Rwanda's Original Voice of Urban Culture",
-          description: "Discover Urban Radio 106.7 FM - Rwanda's premier urban culture radio station broadcasting 24/7 from Kigali. Learn about our unique programming, reach, and audience.",
+          title: "About Isano Radio 92.0 FM | Rwanda's Original Voice of Urban Culture",
+          description: "Discover Isano Radio 92.0 FM - Rwanda's premier urban culture radio station broadcasting 24/7 from Kigali. Learn about our unique programming, reach, and audience.",
           url: `${defaultURL}/about`,
           image: "/images/footer-logo.png",
         };
       case "/programs":
         return {
-          title: "Our Programs | Urban Radio 106.7 FM",
-          description: "Discover Urban Radio's diverse programming lineup. From music shows to talk programs, find your favorite shows and discover new content.",
+          title: "Our Programs | Isano Radio 92.0 FM",
+          description: "Discover Isano Radio's diverse programming lineup. From music shows to talk programs, find your favorite shows and discover new content.",
           url: `${defaultURL}/programs`,
           image: "/images/footer-logo.png",
         };
       case "/team":
         return {
-          title: "Meet Our Team | Urban Radio",
-          description: "Meet the talented team behind Urban Radio. From DJs to producers, discover the people who make your favorite radio station come alive.",
+          title: "Meet Our Team | Isano Radio",
+          description: "Meet the talented team behind Isano Radio. From DJs to producers, discover the people who make your favorite radio station come alive.",
           url: `${defaultURL}/team`,
           image: "/images/footer-logo.png",
         };
       case "/contact":
         return {
-          title: "Contact Us | Urban Radio",
-          description: "Get in touch with Urban Radio for advertising, partnerships, or general inquiries. We'd love to hear from you!",
+          title: "Contact Us | Isano Radio",
+          description: "Get in touch with Isano Radio for advertising, partnerships, or general inquiries. We'd love to hear from you!",
           url: `${defaultURL}/contact`,
           image: "/images/footer-logo.png",
         };
       case "/advertise":
         return {
-          title: "Advertise on Urban Radio | Reach Your Audience",
-          description: "Reach your target audience with advertising opportunities on Urban Radio. Get your message heard by our engaged community.",
+          title: "Advertise on Isano Radio | Reach Your Audience",
+          description: "Reach your target audience with advertising opportunities on Isano Radio. Get your message heard by our engaged community.",
           url: `${defaultURL}/advertise`,
           image: "/images/footer-logo.png",
         };
       case "/terms":
         return {
-          title: "Terms of Service | Urban Radio",
-          description: "Read Urban Radio's terms of service and conditions of use. Understand the rules and guidelines for using our website and services.",
+          title: "Terms of Service | Isano Radio",
+          description: "Read Isano Radio's terms of service and conditions of use. Understand the rules and guidelines for using our website and services.",
           url: `${defaultURL}/terms`,
           image: "/images/footer-logo.png",
         };
       case "/privacy":
         return {
-          title: "Privacy Policy | Urban Radio",
-          description: "Learn how Urban Radio protects your privacy and handles your personal information. Read our comprehensive privacy policy.",
+          title: "Privacy Policy | Isano Radio",
+          description: "Learn how Isano Radio protects your privacy and handles your personal information. Read our comprehensive privacy policy.",
           url: `${defaultURL}/privacy`,
           image: "/images/footer-logo.png",
         };
       case "/cookies":
         return {
-          title: "Cookie Policy | Urban Radio",
-          description: "Understand how Urban Radio uses cookies and similar technologies to enhance your browsing experience and improve our services.",
+          title: "Cookie Policy | Isano Radio",
+          description: "Understand how Isano Radio uses cookies and similar technologies to enhance your browsing experience and improve our services.",
           url: `${defaultURL}/cookies`,
           image: "/images/footer-logo.png",
         };
       case "/404":
         return {
-          title: "Page Not Found | Urban Radio",
-          description: "The page you're looking for couldn't be found. Get back on track with Urban Radio's homepage or browse our programs.",
+          title: "Page Not Found | Isano Radio",
+          description: "The page you're looking for couldn't be found. Get back on track with Isano Radio's homepage or browse our programs.",
           url: `${defaultURL}/404`,
           image: "/images/footer-logo.png",
         };
       case "/500":
         return {
-          title: "Server Error | Urban Radio",
+          title: "Server Error | Isano Radio",
           description: "We're experiencing technical difficulties. Our team is working to resolve the issue. Please try again later.",
           url: `${defaultURL}/500`,
           image: "/images/footer-logo.png",
@@ -113,10 +113,15 @@ function MyApp({ Component, pageProps }: AppProps) {
         }
       } catch (error) {
         console.error('Error fetching logos:', error);
+        // Set empty array as fallback to prevent UI issues
+        setLogos([]);
       }
     };
 
-    fetchLogos();
+    // Only fetch on client side to prevent SSR issues
+    if (typeof window !== 'undefined') {
+      fetchLogos();
+    }
   }, []);
 
   return (

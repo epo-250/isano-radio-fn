@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
 import { Play, Pause, Volume2, VolumeX, Volume1, AlertCircle } from "lucide-react";
 import Slider from "rc-slider";
 import "rc-slider/assets/index.css";
@@ -117,103 +116,85 @@ const LiveRadioPlayer: React.FC = () => {
 
 
   return (
-    <div className="bg-gradient-to-b from-urban-blue-dark to-urban-blue" role="region" aria-label="Live radio player">
+    <div className="bg-white border-b border-gray-200 shadow-sm relative z-50" role="region" aria-label="Live radio player">
       <div className="max-w-6xl mx-auto">
-        <div className="bg-transparent px-4 sm:px-6 lg:px-8 py-2 sm:py-3 text-white">
+        <div className="px-4 sm:px-6 lg:px-8 py-3">
           
-          {/* Mobile Layout (< sm) - Compact */}
-          <div className="sm:hidden bg-white/10 backdrop-blur-sm rounded-lg p-2 border border-white/20">
-            <div className="flex items-center justify-between gap-3">
-              {/* Left: Program info (compact) */}
-              <div className="flex items-center gap-2 flex-1 min-w-0">
-                <div className="w-8 h-8 rounded bg-white/20 flex-shrink-0 flex items-center justify-center ring-1 ring-yellow-400/30">
-                  {currentDisplay.bannerImage && !currentDisplay.isFallback ? (
-                    <Image 
-                      src={currentDisplay.bannerImage} 
-                      alt={`${currentDisplay.title} banner`}
-                      width={32}
-                      height={32}
-                      className="w-full h-full object-cover rounded"
-                    />
-                  ) : (
-                    <span className="text-yellow-300 text-xs font-bold">URBAN</span>
-                  )}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="text-xs uppercase font-bold text-yellow-300 tracking-wider leading-none">
-                    {radioStatus?.isStreamAvailable ? "🔴 LIVE" : "⚠️ OFFLINE"}
-                  </div>
-                  <div className="text-sm font-bold truncate text-white leading-tight">
-                    {isRadioStatusLoading ? "Loading..." : currentDisplay.title}
-                  </div>
-                </div>
-              </div>
-
-              {/* Center: Play button */}
-              <button
-                onClick={togglePlay}
-                disabled={isLoading || !radioStatus?.isStreamAvailable}
-                className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 flex-shrink-0 ${
-                  !radioStatus?.isStreamAvailable 
-                    ? 'bg-gray-400 cursor-not-allowed' 
-                    : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-300 hover:to-yellow-400 text-urban-blue'
-                }`}
-                aria-label={
-                  !radioStatus?.isStreamAvailable 
-                    ? 'Stream unavailable' 
-                    : isLoading 
-                      ? 'Connecting...' 
-                      : isPlaying 
-                        ? 'Pause' 
-                        : 'Play'
-                }
-              >
-                {isLoading ? (
-                  <div className="w-4 h-4 border-2 border-urban-blue border-t-transparent rounded-full animate-spin"></div>
-                ) : isPlaying ? (
-                  <Pause size={16} />
-                ) : (
-                  <Play size={16} className="ml-0.5" />
-                )}
-              </button>
-
-              {/* Right: Volume Control (compact) */}
-              <div className="flex items-center gap-1 flex-shrink-0">
-                <button
-                  onClick={toggleMute}
-                  className="text-white hover:text-yellow-300 transition-colors p-1"
-                  aria-label={isMuted ? 'Unmute' : 'Mute'}
-                >
-                  {React.createElement(getVolumeIcon(), { size: 12 })}
-                </button>
-                <div className="w-16">
-                  <Slider
-                    min={0}
-                    max={100}
-                    value={isMuted ? 0 : volume}
-                    onChange={handleVolumeChange}
-                    trackStyle={{ backgroundColor: '#F4BB3D', height: 3 }}
-                    railStyle={{ backgroundColor: 'rgba(255,255,255,0.3)', height: 3 }}
-                    handleStyle={{
-                      borderColor: '#ffffff',
-                      backgroundColor: '#2A89C7',
-                      width: 16,
-                      height: 16,
-                      marginTop: -6.5,
-                    }}
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Mobile - Next Program Info */}
-            <div className="mt-1.5 pt-1.5 border-t border-white/20">
-              <div className="flex items-center justify-between">
-                <div className="text-xs uppercase font-bold text-yellow-300 tracking-wider">
-                  ⏱️ UP NEXT ({radioStatus?.timeUntilNext || "0min"})
+          {/* Mobile Layout - Compact & Clean */}
+          <div className="sm:hidden">
+            <div className="bg-white rounded-xl p-3 shadow-lg border border-gray-200 relative z-10">
+              {/* Top Row: Status & Program Info */}
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  <div className={`w-2 h-2 rounded-full ${radioStatus?.isStreamAvailable ? 'bg-red-500 animate-pulse' : 'bg-gray-400'}`}></div>
+                  <span className="text-gray-600 text-xs font-medium">LIVE</span>
                 </div>
                 <div className="text-right min-w-0 flex-1 ml-3">
-                  <div className="text-sm font-bold text-white truncate">
+                  <div className="text-gray-900 font-bold text-sm truncate">
+                    {isRadioStatusLoading ? "Loading..." : currentDisplay.title}
+                  </div>
+                  <div className="text-gray-600 text-xs truncate">
+                    {isRadioStatusLoading ? "Loading..." : currentDisplay.presenters}
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Row: Controls */}
+              <div className="flex items-center justify-between">
+                {/* Play Button */}
+                <button
+                  onClick={togglePlay}
+                  disabled={isLoading || !radioStatus?.isStreamAvailable}
+                  className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
+                    !radioStatus?.isStreamAvailable 
+                      ? 'bg-gray-300 cursor-not-allowed text-gray-500' 
+                      : isPlaying 
+                        ? 'bg-red-500 hover:bg-red-600 text-white shadow-lg' 
+                        : 'bg-isano-blue hover:bg-isano-blue-dark text-white shadow-lg'
+                  }`}
+                >
+                  {isLoading ? (
+                    <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
+                  ) : isPlaying ? (
+                    <Pause size={18} />
+                  ) : (
+                    <Play size={18} className="ml-0.5" />
+                  )}
+                </button>
+
+                {/* Volume Control */}
+                <div className="flex items-center gap-2 flex-1 max-w-32">
+                  <button
+                    onClick={toggleMute}
+                    className="text-gray-600 hover:text-gray-900 transition-colors"
+                  >
+                    {React.createElement(getVolumeIcon(), { size: 16 })}
+                  </button>
+                  <div className="flex-1">
+                    <Slider
+                      min={0}
+                      max={100}
+                      value={isMuted ? 0 : volume}
+                      onChange={handleVolumeChange}
+                      trackStyle={{ backgroundColor: '#1E3A8A', height: 3, borderRadius: 2 }}
+                      railStyle={{ backgroundColor: '#E5E7EB', height: 3, borderRadius: 2 }}
+                      handleStyle={{
+                        borderColor: '#1E3A8A',
+                        backgroundColor: '#1E3A8A',
+                        width: 12,
+                        height: 12,
+                        marginTop: -4.5,
+                      }}
+                    />
+                  </div>
+                </div>
+
+                {/* Next Program Info */}
+                <div className="text-right min-w-0 ml-2">
+                  <div className="text-gray-500 text-xs">
+                    Next: {radioStatus?.timeUntilNext || "0min"}
+                  </div>
+                  <div className="text-gray-700 text-xs font-medium truncate max-w-20">
                     {isRadioStatusLoading ? "Loading..." : nextDisplay.title}
                   </div>
                 </div>
@@ -223,86 +204,65 @@ const LiveRadioPlayer: React.FC = () => {
 
           {/* Error Display */}
           {error && (
-            <div className="mt-2 bg-red-500/20 border border-red-400/30 rounded-lg p-2 text-center">
-              <div className="flex items-center justify-center gap-2 text-red-300 text-sm">
-                <AlertCircle size={14} />
+            <div className="mt-3 bg-red-50 border border-red-200 rounded-xl p-3 text-center">
+              <div className="flex items-center justify-center gap-2 text-red-600 text-sm">
+                <AlertCircle size={16} />
                 <span>{error}</span>
               </div>
             </div>
           )}
 
-          {/* Desktop Layout (>= sm) - Redesigned */}
-          <div className="hidden sm:flex items-center justify-between gap-4 bg-white/10 backdrop-blur-sm rounded-lg p-3 border border-white/20 shadow-lg">
+          {/* Desktop Layout - Compact & Clean */}
+          <div className="hidden sm:flex items-center bg-white rounded-xl p-4 shadow-lg border border-gray-200 relative z-10">
             
-            {/* Left Section - Program Banner & Current Show Info */}
-            <div className="flex items-center gap-2.5 w-auto">
-              <div className="w-10 h-10 rounded-lg overflow-hidden bg-white/20 flex-shrink-0 ring-1 ring-yellow-400/30">
-                {currentDisplay.bannerImage && !currentDisplay.isFallback ? (
-                  <Image 
-                    src={currentDisplay.bannerImage} 
-                    alt={`${currentDisplay.title} banner`}
-                    width={40}
-                    height={40}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-yellow-400/20 to-white/30 flex items-center justify-center">
-                    <span className="text-yellow-300 text-xs font-bold">URBAN</span>
-                  </div>
-                )}
+            {/* Left: Status & Program Info */}
+            <div className="flex items-center gap-4 flex-1 min-w-0">
+              <div className="flex items-center gap-2">
+                <div className={`w-2 h-2 rounded-full ${radioStatus?.isStreamAvailable ? 'bg-red-500 animate-pulse' : 'bg-gray-400'}`}></div>
+                <span className="text-gray-600 text-xs font-medium">LIVE</span>
               </div>
-              
-              <div className="flex flex-col min-w-0 flex-1">
-                <div className="text-xs uppercase font-bold text-yellow-300 tracking-wider leading-none">
-                  {radioStatus?.isStreamAvailable ? "🔴 LIVE" : "⚠️ OFFLINE"}
-                  {!isConnected && <span className="ml-2 text-orange-300">(Connecting...)</span>}
-                </div>
-                <div className="text-sm font-bold truncate text-white leading-none mt-0.5">
+              <div className="min-w-0 flex-1">
+                <h3 className="text-gray-900 font-bold text-lg truncate">
                   {isRadioStatusLoading ? "Loading..." : currentDisplay.title}
-                </div>
-                <div className="text-xs text-blue-100 truncate leading-none">
+                </h3>
+                <p className="text-gray-600 text-sm truncate">
                   {isRadioStatusLoading ? "Loading..." : currentDisplay.presenters}
-                </div>
+                </p>
               </div>
             </div>
 
-            {/* Middle Section - Play Button & Volume */}
-            <div className="flex items-center gap-3">
+            {/* Center: Play Button */}
+            <div className="flex justify-center mx-8">
               <button
                 onClick={togglePlay}
                 disabled={isLoading || !radioStatus?.isStreamAvailable}
-                className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 ${
+                className={`w-16 h-16 rounded-full flex items-center justify-center transition-all duration-300 ${
                   !radioStatus?.isStreamAvailable 
-                    ? 'bg-gray-400 cursor-not-allowed' 
-                    : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-300 hover:to-yellow-400 text-urban-blue'
+                    ? 'bg-gray-300 cursor-not-allowed text-gray-500' 
+                    : isPlaying 
+                      ? 'bg-red-500 hover:bg-red-600 text-white shadow-lg' 
+                      : 'bg-isano-blue hover:bg-isano-blue-dark text-white shadow-lg'
                 }`}
-                aria-label={
-                  !radioStatus?.isStreamAvailable 
-                    ? 'Stream unavailable' 
-                    : isLoading 
-                      ? 'Connecting...' 
-                      : isPlaying 
-                        ? 'Pause' 
-                        : 'Play'
-                }
               >
                 {isLoading ? (
-                  <div className="w-4 h-4 border-2 border-urban-blue border-t-transparent rounded-full animate-spin"></div>
+                  <div className="w-6 h-6 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
                 ) : isPlaying ? (
-                  <Pause size={16} />
+                  <Pause size={24} />
                 ) : (
-                  <Play size={16} className="ml-0.5" />
+                  <Play size={24} className="ml-1" />
                 )}
               </button>
+            </div>
 
+            {/* Right: Volume Control & Next Program */}
+            <div className="flex items-center gap-6 flex-1">
               {/* Volume Control */}
-              <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-2.5 py-1.5 border border-white/20">
+              <div className="flex items-center gap-3">
                 <button
                   onClick={toggleMute}
-                  className="text-white hover:text-yellow-300 transition-colors"
-                  aria-label={isMuted ? 'Unmute' : 'Mute'}
+                  className="text-gray-600 hover:text-gray-900 transition-colors"
                 >
-                  {React.createElement(getVolumeIcon(), { size: 14 })}
+                  {React.createElement(getVolumeIcon(), { size: 18 })}
                 </button>
                 <div className="w-20">
                   <Slider
@@ -310,30 +270,29 @@ const LiveRadioPlayer: React.FC = () => {
                     max={100}
                     value={isMuted ? 0 : volume}
                     onChange={handleVolumeChange}
-                    trackStyle={{ backgroundColor: '#F4BB3D', height: 3 }}
-                    railStyle={{ backgroundColor: 'rgba(255,255,255,0.3)', height: 3 }}
+                    trackStyle={{ backgroundColor: '#1E3A8A', height: 4, borderRadius: 2 }}
+                    railStyle={{ backgroundColor: '#E5E7EB', height: 4, borderRadius: 2 }}
                     handleStyle={{
-                      borderColor: '#ffffff',
-                      backgroundColor: '#2A89C7',
-                      width: 16,
-                      height: 16,
-                      marginTop: -6.5,
+                      borderColor: '#1E3A8A',
+                      backgroundColor: '#1E3A8A',
+                      width: 14,
+                      height: 14,
+                      marginTop: -5,
                     }}
                   />
                 </div>
               </div>
-            </div>
 
-            {/* Right Section - Upcoming Show */}
-            <div className="flex flex-col items-end text-right bg-white/5 backdrop-blur-sm rounded-lg p-2 border border-white/10 min-w-0">
-              <div className="text-xs uppercase font-bold text-yellow-300 tracking-wider leading-none">
-                ⏱️ UP NEXT ({radioStatus?.timeUntilNext || "0min"})
-              </div>
-              <div className="text-sm font-bold text-white truncate leading-none mt-0.5">
-                {isRadioStatusLoading ? "Loading..." : nextDisplay.title}
+              {/* Next Program Info */}
+              <div className="text-right min-w-0 flex-1">
+                <div className="text-gray-500 text-xs">
+                  Next: {radioStatus?.timeUntilNext || "0min"}
+                </div>
+                <div className="text-gray-700 text-sm font-medium truncate">
+                  {isRadioStatusLoading ? "Loading..." : nextDisplay.title}
+                </div>
               </div>
             </div>
-
           </div>
         </div>
       </div>

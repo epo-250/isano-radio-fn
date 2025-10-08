@@ -4,8 +4,8 @@ import Head from "next/head";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Calendar, Clock, Users, Play, MapPin, Radio, Pause } from "lucide-react";
-import SlugHero from "../../components/SlugHero";
+import { Calendar, Clock, Play, MapPin, Radio, Pause } from "lucide-react";
+import ProgramSlugHero from "../../components/ProgramSlugHero";
 import { programApi, Program, TeamMember } from "../../utils/api";
 import { useAudio } from "../../contexts/AudioContext";
 import { getCategoryLabel } from "../../utils/programUtils";
@@ -91,7 +91,7 @@ export default function ShowPage({ program, presenters }: ShowPageProps) {
       </Head>
 
       {/* Hero Section */}
-      <SlugHero
+      <ProgramSlugHero
         title={program.title}
         subtitle={program.category}
         description={program.description}
@@ -100,12 +100,48 @@ export default function ShowPage({ program, presenters }: ShowPageProps) {
         imageAlt={`${program.title} banner`}
         backLink="/programs"
         backText="Back to Shows"
-        imageAspect="video"
         category={program.category}
         schedule={program.schedule}
         isLive={program.isLive}
         isCurrentlyLive={isCurrentlyLive}
       />
+
+      {/* Presenters strip */}
+      {presenters.length > 0 && (
+        <section className="bg-gray-50 py-10">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-xl font-semibold text-gray-900">Hosts</h2>
+              <div className="h-px flex-1 bg-gray-200 ml-6" />
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+              {presenters.map((p) => (
+                <Link key={p._id} href={`/team/${p.slug}`} className="group">
+                  <div className="relative aspect-square rounded-xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+                    {p.image ? (
+                      <Image 
+                        src={p.image} 
+                        alt={p.fullName} 
+                        fill 
+                        sizes="(max-width: 1024px) 50vw, 200px"
+                        className="object-cover object-top group-hover:scale-105 transition-transform" 
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.src = "/images/footer-logo.png";
+                        }}
+                      />
+                    ) : (
+                      <div className="w-full h-full grid place-items-center text-gray-400">Photo</div>
+                    )}
+                  </div>
+                  <div className="mt-2 text-sm font-medium text-gray-900 truncate">{p.fullName}</div>
+                  <div className="text-xs text-gray-600 truncate">{p.role}</div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Show Details */}
       <MotionWrapper direction="up" duration={1.5} viewport={{ once: false, margin: "-50px" }}>
@@ -301,54 +337,7 @@ export default function ShowPage({ program, presenters }: ShowPageProps) {
                     </div>
                   </StaggerItem>
 
-                  {/* Presenters */}
-                  {presenters.length > 0 && (
-                    <StaggerItem direction="up">
-                      <div className="card p-6">
-                        <h3 className="text-xl font-semibold text-gray-900 mb-4 flex items-center">
-                          <Users size={20} className="mr-2" />
-                          Show Hosts
-                        </h3>
-                        <div className="space-y-4">
-                          {presenters.map((presenter, index) => (
-                            <motion.div
-                              key={presenter._id}
-                              initial={{ opacity: 0, x: 20 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ duration: 0.8, delay: 0.1 * index, ease: [0.16, 1, 0.3, 1] }}
-                            >
-                              <Link
-                                href={`/team/${presenter.slug}`}
-                                className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors"
-                              >
-                                <div className="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden">
-                                  {presenter.image ? (
-                                    <Image
-                                      src={presenter.image}
-                                      alt={presenter.fullName}
-                                      width={48}
-                                      height={48}
-                                      className="w-full h-full object-cover"
-                                      onError={(e) => {
-                                        const target = e.target as HTMLImageElement;
-                                        target.src = "/images/footer-logo.png";
-                                      }}
-                                    />
-                                  ) : (
-                                    <span className="text-gray-500 text-sm">Photo</span>
-                                  )}
-                                </div>
-                                <div className="min-w-0 flex-1">
-                                  <div className="font-medium text-gray-900 truncate">{presenter.fullName}</div>
-                                  <div className="text-sm text-gray-600 truncate">{presenter.role}</div>
-                                </div>
-                              </Link>
-                            </motion.div>
-                          ))}
-                        </div>
-                      </div>
-                    </StaggerItem>
-                  )}
+                  
 
                   {/* Show Info */}
                   <StaggerItem direction="up">

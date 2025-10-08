@@ -1,7 +1,7 @@
 {
-  "name": "Urban Radio - Your Voice, Your Music, Your Community",
-  "short_name": "Urban Radio",
-  "description": "Urban Radio brings you the best in music, news, and community content. Listen live and discover new artists.",
+  "name": "Isano Radio - Your Voice, Your Music, Your Community",
+  "short_name": "Isano Radio",
+  "description": "Isano Radio brings you the best in music, news, and community content. Listen live and discover new artists.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#2A89C7",
@@ -47,7 +47,7 @@
     {
       "name": "Listen Live",
       "short_name": "Live",
-      "description": "Listen to Urban Radio live stream",
+      "description": "Listen to Isano Radio live stream",
       "url": "/live",
       "icons": [
         {
@@ -59,7 +59,7 @@
     {
       "name": "Contact Us",
       "short_name": "Contact",
-      "description": "Get in touch with Urban Radio",
+      "description": "Get in touch with Isano Radio",
       "url": "/contact",
       "icons": [
         {

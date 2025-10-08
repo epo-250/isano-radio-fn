@@ -179,7 +179,7 @@ export default function ServerErrorPage() {
                 <div className="mb-2 text-xs text-gray-400">System Repair Progress</div>
                 <div className="w-full bg-gray-700 rounded-full h-2">
                   <motion.div
-                    className="h-full bg-gradient-to-r from-urban-blue to-urban-gold rounded-full"
+                    className="h-full bg-gradient-to-r from-isano-blue to-isano-gold rounded-full"
                     initial={{ width: "0%" }}
                     animate={{ width: `${progress}%` }}
                     transition={{ duration: 0.3 }}
@@ -268,7 +268,7 @@ export default function ServerErrorPage() {
           >
             <motion.a
               href="/"
-              className="group inline-flex items-center gap-3 px-8 py-4 bg-urban-blue text-white rounded-2xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+              className="group inline-flex items-center gap-3 px-8 py-4 bg-isano-blue text-white rounded-2xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
               whileHover={{ scale: 1.05, y: -3 }}
               whileTap={{ scale: 0.95 }}
             >

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useRef, ReactNode, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useRef, ReactNode, useEffect } from 'react';
 import { useWebSocket } from './WebSocketContext';
 
 interface AudioContextType {

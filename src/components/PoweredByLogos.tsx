@@ -13,7 +13,7 @@ export default function PoweredByLogos({ logos }: PoweredByLogosProps) {
       <div className="w-full bg-gray-50 py-12">
         <div className="max-w-6xl mx-auto px-4">
           <motion.h3 
-            className="text-center text-lg font-medium text-urban-blue mb-8"
+            className="text-center text-lg font-medium text-isano-blue mb-8"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, margin: "-50px" }}
@@ -29,7 +29,7 @@ export default function PoweredByLogos({ logos }: PoweredByLogosProps) {
               staggerDelay={0.1}
               viewport={{ once: false, margin: "-50px" }}
             >
-              {logos.map((logo, index) => (
+              {logos.map((logo) => (
                 <StaggerItem key={logo._id} direction="up">
                   <div className="flex items-center justify-center p-2 sm:p-3 lg:p-4 transition-transform duration-200 hover:scale-105">
                     {logo.website ? (

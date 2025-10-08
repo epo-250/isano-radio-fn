@@ -56,7 +56,7 @@ export default function Privacy() {
         title={
           <>
             Privacy{" "}
-            <span className="text-urban-gold">Policy</span>
+            <span className="text-isano-gold">Policy</span>
           </>
         }
         description="We are committed to protecting your privacy and ensuring the security of your personal information. This policy explains how we collect, use, and safeguard your data."
@@ -94,7 +94,7 @@ export default function Privacy() {
                   transition={{ duration: 0.2 }}
                 >
                   <motion.h2 
-                    className="text-xl font-bold mb-4 text-urban-blue"
+                    className="text-xl font-bold mb-4 text-isano-blue"
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
@@ -144,7 +144,7 @@ export default function Privacy() {
             </motion.p>
             <motion.a
               href="/contact"
-              className="inline-flex items-center px-6 py-3 bg-urban-blue text-white font-medium rounded-lg hover:bg-urban-blue-dark transition-colors duration-200"
+              className="inline-flex items-center px-6 py-3 bg-isano-blue text-white font-medium rounded-lg hover:bg-isano-blue-dark transition-colors duration-200"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
               transition={{ duration: 0.2 }}

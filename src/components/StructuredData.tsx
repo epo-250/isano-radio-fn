@@ -272,7 +272,7 @@ export const ContactPageSchema: React.FC = () => {
         longitude: "30.0619",
       },
       openingHours: "Mo-Su 00:00-23:59",
-      broadcastFrequency: "FM 106.7",
+      broadcastFrequency: "FM 92.0",
     },
   };
 

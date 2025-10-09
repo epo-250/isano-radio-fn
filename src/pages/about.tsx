@@ -2,18 +2,14 @@ import React from "react";
 import { motion } from "framer-motion";
 import { 
   Radio, 
-  MapPin, 
   Users, 
   Target, 
   TrendingUp, 
-  Heart, 
   Globe, 
   Smartphone,
   Music,
   Mic,
-  Zap,
   Star,
-  Award,
   CheckCircle,
   ArrowRight,
   Instagram,
@@ -24,7 +20,6 @@ import {
   Signal,
   Headphones,
   Clock,
-  BarChart3,
   Sparkles
 } from "lucide-react";
 

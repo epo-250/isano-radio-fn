@@ -1,18 +1,22 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { 
-  Megaphone, 
-  Users, 
-  TrendingUp, 
-  Target, 
-  CheckCircle, 
+  Sparkles,
+  Users,
+  Zap,
+  CheckCircle,
   Send,
   Radio,
   Download,
-  FileText
+  BarChart3,
+  Clock,
+  MapPin,
+  ArrowRight,
+  Phone,
+  Mail,
+  Building2
 } from "lucide-react";
 import { AdvertisePageSchema } from "../components/StructuredData";
-import PageHero from "../components/PageHero";
 import { useToast } from "../components/ToastContext";
 import { formApi } from "../utils/api";
 
@@ -56,13 +60,11 @@ const AdvertisePage: React.FC = () => {
     setIsSubmitting(true);
     
     try {
-      // Call the actual advertising inquiry API
       await formApi.submitAdvertisingInquiry(formData);
       
       updateToast(toastId, 'Thank you! We\'ve received your inquiry and will contact you within 24 hours.', 'success');
       setIsSubmitted(true);
       
-      // Reset form
       setFormData({
         name: "",
         company: "",
@@ -72,7 +74,6 @@ const AdvertisePage: React.FC = () => {
         message: "",
       });
       
-      // Reset success message after 5 seconds
       setTimeout(() => setIsSubmitted(false), 5000);
     } catch (error: unknown) {
       const errorMessage = error && typeof error === 'object' && 'response' in error 
@@ -85,115 +86,228 @@ const AdvertisePage: React.FC = () => {
   };
 
 
-  const benefits = [
-    {
-      icon: Users,
-      title: "Reach Your Target Audience",
-      description: "Connect with thousands of engaged listeners in your local community."
+  const impactStats = [
+    { 
+      icon: Users, 
+      number: "50K+", 
+      label: "Daily Active Listeners",
+      color: "text-blue-600",
+      bg: "bg-blue-100"
     },
     {
-      icon: TrendingUp,
-      title: "Proven Results",
-      description: "Our advertisers see an average 3x return on their radio advertising investment."
+      icon: MapPin,
+      number: "85%", 
+      label: "Local Market Reach",
+      color: "text-green-600",
+      bg: "bg-green-100"
     },
-    {
-      icon: Target,
-      title: "Precise Targeting",
-      description: "Target specific demographics, time slots, and geographic areas."
+    { 
+      icon: BarChart3, 
+      number: "3.2x", 
+      label: "Average ROI",
+      color: "text-purple-600",
+      bg: "bg-purple-100"
     },
-    {
-      icon: Radio,
-      title: "Trusted Medium",
-      description: "Radio is one of the most trusted advertising mediums with high engagement."
+    { 
+      icon: Clock, 
+      number: "24/7", 
+      label: "Broadcasting",
+      color: "text-amber-600",
+      bg: "bg-amber-100"
     }
   ];
 
-  const stats = [
-    { number: "50K+", label: "Daily Listeners" },
-    { number: "85%", label: "Local Reach" },
-    { number: "3x", label: "Average ROI" },
-    { number: "24/7", label: "Broadcast Coverage" },
+
+  const reasons = [
+    {
+      icon: Sparkles,
+      title: "Premium Audience Quality",
+      description: "Reach engaged, high-value listeners who trust our brand and content.",
+      color: "text-yellow-600"
+    },
+    {
+      icon: MapPin,
+      title: "Hyper-Local Targeting",
+      description: "Connect with Kigali residents and surrounding communities effectively.",
+      color: "text-red-600"
+    },
+    {
+      icon: Zap,
+      title: "Instant Brand Recognition",
+      description: "Voice creates emotional connections that visual ads struggle to match.",
+      color: "text-blue-600"
+    },
+    {
+      icon: BarChart3,
+      title: "Measurable Results",
+      description: "Track campaign performance with our comprehensive analytics dashboard.",
+      color: "text-green-600"
+    }
   ];
 
   return (
-    <div className="min-h-screen">
-      {/* SEO Structured Data */}
+    <div className="min-h-screen bg-white">
       <AdvertisePageSchema />
       
-      {/* Hero Section */}
-      <PageHero
-        title="Advertise on Isano Radio"
-        description="Reach thousands of engaged listeners in your community. Download our comprehensive rate card to explore advertising opportunities and connect with your target audience."
-        background="blue"
-      >
-        <div className="grid lg:grid-cols-2 gap-12 items-center mt-12">
+      {/* Hero Section - Modern Split Design */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-isano-blue via-blue-700 to-isano-blue-dark py-20 md:py-32">
+        {/* Animated Background Elements */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-isano-gold rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-300 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+            >
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-          >
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button className="btn-secondary text-lg px-8 py-4">
-                Get Started Today
-              </button>
-              <button className="btn-outline text-lg px-8 py-4 border-white text-white hover:bg-white hover:text-isano-blue">
-                View Media Kit
-              </button>
+                className="inline-flex items-center gap-2 bg-isano-gold/20 backdrop-blur-sm border border-isano-gold/30 rounded-full px-4 py-2 mb-6"
+              >
+                <Sparkles className="w-4 h-4 text-isano-gold" fill="currentColor" />
+                <span className="text-sm font-semibold text-white">Rwanda&apos;s #1 Radio Station</span>
+              </motion.div>
+
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                Amplify Your Brand&apos;s Voice
+              </h1>
+              <p className="text-xl text-blue-100 mb-8 leading-relaxed">
+                Reach 50,000+ engaged listeners daily with radio advertising that delivers real results. 
+                From local businesses to national brands, we help you connect with your audience.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 mb-12">
+                <motion.a
+                  href="#contact"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="inline-flex items-center justify-center gap-2 bg-isano-gold hover:bg-isano-gold-light text-gray-900 font-bold px-8 py-4 rounded-xl shadow-xl hover:shadow-2xl transition-all"
+                >
+                  <Sparkles className="w-5 h-5" />
+                  Get Started Today
+                </motion.a>
+                <motion.a
+                  href="#contact"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border-2 border-white text-white font-bold px-8 py-4 rounded-xl transition-all"
+                >
+                  <Phone className="w-5 h-5" />
+                  Talk to Sales
+                  <ArrowRight className="w-5 h-5" />
+                </motion.a>
+              </div>
+
+              {/* Quick Contact Info */}
+              <div className="flex flex-wrap gap-6 text-white/90">
+                <div className="flex items-center gap-2">
+                  <Phone className="w-4 h-4" />
+                  <span className="text-sm">+250 784 811 494</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Mail className="w-4 h-4" />
+                  <span className="text-sm">ads@isanoradiofm.com</span>
+                </div>
             </div>
           </motion.div>
           
+            {/* Right Content - Floating Card */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
             className="relative"
           >
-            <div className="bg-white/10 backdrop-blur rounded-2xl p-8 border border-white/20">
-              <div className="text-center">
-                <Megaphone size={80} className="mx-auto mb-6 text-isano-gold" />
-                <h3 className="text-2xl font-bold mb-4">Why Choose Radio?</h3>
-                <div className="space-y-4 text-left">
-                  <div className="flex items-center space-x-3">
-                    <CheckCircle size={20} className="text-isano-gold" />
-                    <span>High engagement rates</span>
+              <div className="bg-white rounded-3xl shadow-2xl p-8 md:p-10">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-12 h-12 bg-gradient-to-br from-isano-gold to-amber-500 rounded-xl flex items-center justify-center">
+                    <Radio className="w-6 h-6 text-white" />
                   </div>
-                  <div className="flex items-center space-x-3">
-                    <CheckCircle size={20} className="text-isano-gold" />
-                    <span>Local community reach</span>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <CheckCircle size={20} className="text-isano-gold" />
-                    <span>Cost-effective advertising</span>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <CheckCircle size={20} className="text-isano-gold" />
-                    <span>Trusted medium</span>
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900">Get Started Today</h3>
+                    <p className="text-sm text-gray-600">Download our media kit</p>
                   </div>
                 </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </PageHero>
 
-      {/* Stats Section */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="space-y-4 mb-6">
+                  <div className="flex items-center gap-3 text-gray-700">
+                    <CheckCircle className="w-5 h-5 text-green-600" />
+                    <span>Comprehensive rate card</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-gray-700">
+                    <CheckCircle className="w-5 h-5 text-green-600" />
+                    <span>Audience demographics</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-gray-700">
+                    <CheckCircle className="w-5 h-5 text-green-600" />
+                    <span>Success case studies</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-gray-700">
+                    <CheckCircle className="w-5 h-5 text-green-600" />
+                    <span>Production guidelines</span>
+                  </div>
+                </div>
+
+                <motion.a
+                  href="/docs/UR-Rate-Card.pdf"
+                  download="Isano-Radio-Rate-Card.pdf"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-isano-blue to-blue-700 hover:from-isano-blue-dark hover:to-blue-800 text-white font-bold py-4 rounded-xl shadow-lg transition-all"
+                >
+                  <Download className="w-5 h-5" />
+                  Download Media Kit (PDF)
+                </motion.a>
+
+                <p className="text-xs text-gray-500 text-center mt-4">
+                  250 KB • Updated May 2025
+                </p>
+              </div>
+
+              {/* Floating Badge */}
+              <motion.div
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 3, repeat: Infinity }}
+                className="absolute -top-6 -right-6 bg-gradient-to-br from-green-500 to-emerald-600 text-white rounded-2xl shadow-xl p-4 text-center"
+              >
+                <div className="text-2xl font-bold">50K+</div>
+                <div className="text-xs">Daily Listeners</div>
+              </motion.div>
+            </motion.div>
+            </div>
+        </div>
+      </section>
+
+      {/* Impact Stats Bar */}
+      <section className="py-12 bg-gray-50 border-y border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
+            {impactStats.map((stat, index) => (
               <motion.div
                 key={stat.label}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="text-center"
+                className="flex items-center gap-4"
               >
-                <div className="text-3xl md:text-4xl font-bold mb-2 text-isano-blue">
-                  {stat.number}
+                <div className={`w-14 h-14 ${stat.bg} rounded-xl flex items-center justify-center flex-shrink-0`}>
+                  <stat.icon className={`w-7 h-7 ${stat.color}`} />
                 </div>
-                <div className="text-gray-600 font-medium">
+                <div>
+                  <div className={`text-2xl md:text-3xl font-bold ${stat.color}`}>
+                    {stat.number}
+                  </div>
+                  <div className="text-sm text-gray-600 font-medium">
                   {stat.label}
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -201,41 +315,45 @@ const AdvertisePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Benefits Section */}
+      {/* Why Choose Us */}
       <section className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Why Advertise with Isano Radio?
+            <span className="inline-block bg-isano-blue/10 text-isano-blue px-4 py-2 rounded-full text-sm font-semibold mb-4">
+              Why Partner With Us
+            </span>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              Radio Advertising That Works
             </h2>
-            <p className="text-xl text-gray-600 max-w-6xl mx-auto">
-              Radio advertising offers unique advantages that digital platforms can&apos;t match. 
-              Here&apos;s why businesses choose Isano Radio for their advertising needs.
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              We combine traditional reach with modern analytics to deliver campaigns that drive real business growth.
             </p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {benefits.map((benefit, index) => (
+            {reasons.map((reason, index) => (
               <motion.div
-                key={benefit.title}
+                key={reason.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="card p-6 text-center"
+                whileHover={{ y: -5 }}
+                className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-8 border border-gray-200 hover:border-isano-blue hover:shadow-xl transition-all"
               >
-                <benefit.icon size={48} className="mx-auto mb-4 text-isano-blue" />
-                <h3 className="text-xl font-semibold mb-3 text-gray-900">
-                  {benefit.title}
+                <div className={`w-14 h-14 bg-white rounded-xl flex items-center justify-center mb-6 shadow-md`}>
+                  <reason.icon className={`w-7 h-7 ${reason.color}`} />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-3">
+                  {reason.title}
                 </h3>
-                <p className="text-gray-600">
-                  {benefit.description}
+                <p className="text-gray-600 leading-relaxed">
+                  {reason.description}
                 </p>
               </motion.div>
             ))}
@@ -243,85 +361,27 @@ const AdvertisePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Rate Card Download Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Download Our Rate Card
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Get detailed information about our advertising packages, pricing, and available time slots. 
-              Download our comprehensive rate card to explore all advertising opportunities.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="bg-white rounded-2xl shadow-xl p-8 md:p-12 text-center"
-          >
-            <div className="mb-8">
-              <div className="inline-flex items-center justify-center w-20 h-20 bg-isano-blue/10 rounded-full mb-6">
-                <FileText size={40} className="text-isano-blue" />
-              </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                Isano Radio Rate Card 2024
-              </h3>
-              <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-                Our comprehensive rate card includes detailed pricing for all advertising packages, 
-                time slot availability, special promotions, and contact information for our sales team.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <a
-                href="/docs/UR-Rate-Card.pdf"
-                download="UR-Rate-Card.pdf"
-                className="inline-flex items-center space-x-3 bg-isano-blue hover:bg-[#2378B0] text-white font-semibold px-8 py-4 rounded-xl transition-colors duration-200 shadow-lg hover:shadow-xl"
-              >
-                <Download size={20} />
-                <span>Download Rate Card (PDF)</span>
-              </a>
-              
-              <div className="text-sm text-gray-500">
-                <p>File size: ~250 KB</p>
-                <p>Last updated: May 2025</p>
-              </div>
-            </div>
-
-            <div className="mt-8 pt-8 border-t border-gray-200">
-              <p className="text-sm text-gray-600">
-                Need help understanding our rates? Contact our advertising team for a personalized consultation.
-              </p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
 
       {/* Contact Form Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="contact" className="py-20 bg-gradient-to-br from-isano-blue to-blue-900 relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-isano-gold rounded-full blur-3xl"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-blue-300 rounded-full blur-3xl"></div>
+        </div>
+
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Ready to Get Started?
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+              Let&apos;s Start Your Campaign
             </h2>
-            <p className="text-xl text-gray-600">
-              Contact our advertising team for a customized quote and strategy session.
+            <p className="text-xl text-blue-100">
+              Tell us about your business and we&apos;ll craft a custom advertising strategy for you.
             </p>
           </motion.div>
 
@@ -329,27 +389,32 @@ const AdvertisePage: React.FC = () => {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="card p-8"
+            transition={{ delay: 0.2 }}
+            className="bg-white rounded-3xl shadow-2xl p-8 md:p-12"
           >
             {isSubmitted && (
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6 flex items-center space-x-3"
+                className="bg-green-50 border-2 border-green-500 rounded-2xl p-6 mb-8 flex items-center gap-4"
               >
-                <CheckCircle size={20} className="text-green-600" />
-                <p className="text-green-800 font-medium">
-                  Thank you! We&apos;ve received your inquiry and will contact you within 24 hours.
-                </p>
+                <CheckCircle size={32} className="text-green-600 flex-shrink-0" />
+                <div>
+                  <p className="text-green-900 font-bold text-lg mb-1">
+                    Thank You! We&apos;ve Got Your Message
+                  </p>
+                  <p className="text-green-700">
+                    Our advertising team will contact you within 24 hours with a custom proposal.
+                  </p>
+                </div>
               </motion.div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                    Name *
+                  <label htmlFor="name" className="block text-sm font-bold text-gray-900 mb-2">
+                    Your Name *
                   </label>
                   <input
                     type="text"
@@ -358,14 +423,16 @@ const AdvertisePage: React.FC = () => {
                     value={formData.name}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-isano-blue focus:border-transparent transition-colors"
-                    placeholder="Your full name"
+                    className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-isano-blue/20 focus:border-isano-blue transition-all text-gray-900 placeholder-gray-400"
+                    placeholder="John Doe"
                   />
                 </div>
                 <div>
-                  <label htmlFor="company" className="block text-sm font-medium text-gray-700 mb-2">
-                    Company *
+                  <label htmlFor="company" className="block text-sm font-bold text-gray-900 mb-2">
+                    Company Name *
                   </label>
+                  <div className="relative">
+                    <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                   <input
                     type="text"
                     id="company"
@@ -373,17 +440,20 @@ const AdvertisePage: React.FC = () => {
                     value={formData.company}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-isano-blue focus:border-transparent transition-colors"
-                    placeholder="Your company name"
+                      className="w-full pl-12 pr-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-isano-blue/20 focus:border-isano-blue transition-all text-gray-900 placeholder-gray-400"
+                      placeholder="Your Company Ltd"
                   />
+                  </div>
                 </div>
               </div>
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                    Email *
+                  <label htmlFor="email" className="block text-sm font-bold text-gray-900 mb-2">
+                    Email Address *
                   </label>
+                  <div className="relative">
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                   <input
                     type="email"
                     id="email"
@@ -391,14 +461,17 @@ const AdvertisePage: React.FC = () => {
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-isano-blue focus:border-transparent transition-colors"
-                    placeholder="your.email@company.com"
+                      className="w-full pl-12 pr-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-isano-blue/20 focus:border-isano-blue transition-all text-gray-900 placeholder-gray-400"
+                      placeholder="john@company.com"
                   />
+                  </div>
                 </div>
                 <div>
-                  <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
-                    Phone *
+                  <label htmlFor="phone" className="block text-sm font-bold text-gray-900 mb-2">
+                    Phone Number *
                   </label>
+                  <div className="relative">
+                    <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                   <input
                     type="tel"
                     id="phone"
@@ -406,15 +479,16 @@ const AdvertisePage: React.FC = () => {
                     value={formData.phone}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-isano-blue focus:border-transparent transition-colors"
-                    placeholder="(250) 1234-5678"
+                      className="w-full pl-12 pr-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-isano-blue/20 focus:border-isano-blue transition-all text-gray-900 placeholder-gray-400"
+                      placeholder="+250 780 000 000"
                   />
+                  </div>
                 </div>
               </div>
 
               <div>
-                <label htmlFor="budget" className="block text-sm font-medium text-gray-700 mb-2">
-                  Monthly Budget *
+                <label htmlFor="budget" className="block text-sm font-bold text-gray-900 mb-2">
+                  Monthly Advertising Budget *
                 </label>
                 <select
                   id="budget"
@@ -422,7 +496,7 @@ const AdvertisePage: React.FC = () => {
                   value={formData.budget}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-isano-blue focus:border-transparent transition-colors"
+                  className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-isano-blue/20 focus:border-isano-blue transition-all text-gray-900"
                 >
                   <option value="">Select your budget range</option>
                   <option value="under-500">Under RWF 650,000</option>
@@ -434,42 +508,71 @@ const AdvertisePage: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                  Tell us about your advertising goals
+                <label htmlFor="message" className="block text-sm font-bold text-gray-900 mb-2">
+                  Tell Us About Your Goals *
                 </label>
                 <textarea
                   id="message"
                   name="message"
                   value={formData.message}
                   onChange={handleInputChange}
-                  rows={4}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-isano-blue focus:border-transparent transition-colors resize-none"
-                  placeholder="Describe your business, target audience, and advertising objectives..."
+                  required
+                  rows={5}
+                  className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-isano-blue/20 focus:border-isano-blue transition-all resize-none text-gray-900 placeholder-gray-400"
+                  placeholder="Tell us about your business, target audience, campaign objectives, and any specific requirements..."
                 />
               </div>
 
-              <button
+              <motion.button
                 type="submit"
                 disabled={isSubmitting}
-                className="btn-primary w-full flex items-center justify-center space-x-2 text-lg py-4 disabled:opacity-50 disabled:cursor-not-allowed"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="w-full bg-gradient-to-r from-isano-gold to-amber-500 hover:from-amber-500 hover:to-isano-gold text-gray-900 font-bold py-5 rounded-xl shadow-xl hover:shadow-2xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 text-lg"
               >
                 {isSubmitting ? (
                   <>
-                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-                    <span>Sending...</span>
+                    <div className="animate-spin rounded-full h-6 w-6 border-b-3 border-gray-900"></div>
+                    <span>Sending Your Request...</span>
                   </>
                 ) : (
                   <>
-                    <Send size={20} />
-                    <span>Get Your Custom Quote</span>
+                    <Send size={22} />
+                    <span>Get Your Custom Proposal</span>
+                    <ArrowRight size={22} />
                   </>
                 )}
-              </button>
+              </motion.button>
+
+              <p className="text-sm text-gray-600 text-center">
+                By submitting this form, you agree to be contacted by our advertising team. 
+                We typically respond within 24 hours.
+              </p>
             </form>
+          </motion.div>
+
+          {/* Additional Contact Options */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.4 }}
+            className="mt-12 text-center"
+          >
+            <p className="text-white mb-6">Prefer to talk directly? We&apos;d love to hear from you!</p>
+            <div className="flex flex-wrap justify-center gap-6 text-white">
+              <a href="tel:+250784811494" className="flex items-center gap-2 hover:text-isano-gold transition-colors">
+                <Phone className="w-5 h-5" />
+                <span className="font-semibold">+250 784 811 494</span>
+              </a>
+              <a href="mailto:ads@isanoradiofm.com" className="flex items-center gap-2 hover:text-isano-gold transition-colors">
+                <Mail className="w-5 h-5" />
+                <span className="font-semibold">ads@isanoradiofm.com</span>
+              </a>
+            </div>
           </motion.div>
         </div>
       </section>
-
     </div>
   );
 };

@@ -141,7 +141,7 @@ export default function Contact() {
         inquiry: '',
         message: ''
       });
-    } catch (error) {
+    } catch {
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);

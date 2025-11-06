@@ -111,7 +111,7 @@ const Footer: React.FC<FooterProps> = ({ logos = [] }) => {
 
                   {/* Description */}
                   <p className="text-gray-600 mb-8 leading-relaxed">
-                    Broadcasting 24/7 from Kigali across Rwanda, fusing local flavor with global energy for an unmistakably isano media experience.
+                    Broadcasting 24/7 from Gisenyi across Rwanda, fusing local flavor with global energy for an unmistakably isano media experience.
                   </p>
 
                   {/* Download Apps Section */}
@@ -179,7 +179,7 @@ const Footer: React.FC<FooterProps> = ({ logos = [] }) => {
                       <div className="w-10 h-10 rounded-lg bg-isano-blue/10 flex items-center justify-center flex-shrink-0">
                         <MapPin size={18} className="text-isano-blue" />
                       </div>
-                      <span className="text-sm font-medium">KICUKIRO SONATUBE</span>
+                      <span className="text-sm font-medium">Gisenyi, Rwanda</span>
                     </Link>
                   </div>
                 </StaggerItem>
@@ -262,7 +262,7 @@ const Footer: React.FC<FooterProps> = ({ logos = [] }) => {
                         <span className="text-xs font-bold text-isano-blue uppercase">On Air 24/7</span>
                       </div>
                       <div className="text-2xl font-bold text-isano-blue mb-1">92.0 FM</div>
-                      <div className="text-xs text-gray-600">Kigali, Rwanda</div>
+                      <div className="text-xs text-gray-600">Gisenyi, Rwanda</div>
                     </div>
                   </div>
                 </StaggerItem>

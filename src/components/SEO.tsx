@@ -123,9 +123,9 @@ export default function SEO({
             ],
             "address": {
               "@type": "PostalAddress",
-              "streetAddress": "KICUKIRO SONATUBE",
-              "addressLocality": "Kigali",
-              "addressRegion": "Kigali City",
+              "streetAddress": "Radio broadcaster",
+              "addressLocality": "Gisenyi",
+              "addressRegion": "Rubavu District",
               "addressCountry": "Rwanda"
             },
             "contactPoint": {

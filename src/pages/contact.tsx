@@ -31,7 +31,7 @@ export default function Contact() {
     {
       icon: MapPin,
       title: "Find Us",
-      primary: "Kigali, Rwanda",
+      primary: "Gisenyi, Rwanda",
       secondary: "Broadcasting House",
       color: "from-purple-500 to-purple-600"
     },

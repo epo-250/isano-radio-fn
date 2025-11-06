@@ -123,7 +123,7 @@ export default function AboutPage() {
                   entertainment platform that bridges the gap between traditional radio and modern digital media.
                 </p>
                 <p>
-                  Broadcasting 24/7 from Kigali, we&apos;ve become the go-to destination for music lovers, 
+                  Broadcasting 24/7 from Gisenyi, we&apos;ve become the go-to destination for music lovers, 
                   entertainment enthusiasts, and anyone seeking authentic, engaging content that resonates 
                   with Rwanda&apos;s vibrant youth culture.
                 </p>

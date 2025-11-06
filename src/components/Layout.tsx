@@ -53,13 +53,13 @@ export default function Layout({
       {/* Structured Data */}
       <RadioStationSchema
         name="Isano Radio 92.0 FM"
-        description="Rwanda's Original Voice of Isano Culture. Broadcasting 24/7 from Kigali across Rwandan territory, fusing local flavor with global energy for an unmistakably isano media experience."
+        description="Rwanda's Original Voice of Isano Culture. Broadcasting 24/7 from Gisenyi across Rwandan territory, fusing local flavor with global energy for an unmistakably isano media experience."
         url="https://isanoradiofm.com"
         logo="/icons/isano-radio-logo.png"
         address={{
-          streetAddress: "KICUKIRO SONATUBE",
-          addressLocality: "Kigali",
-          addressRegion: "Kigali City",
+          streetAddress: "Radio broadcaster",
+          addressLocality: "Gisenyi",
+          addressRegion: "Rubavu District",
           postalCode: "",
           addressCountry: "Rwanda",
         }}

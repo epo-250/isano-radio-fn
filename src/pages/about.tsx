@@ -19,7 +19,8 @@ import {
   Signal,
   Headphones,
   Clock,
-  Sparkles
+  Sparkles,
+  Mail
 } from "lucide-react";
 
 // Custom X (Twitter) Icon Component
@@ -548,7 +549,7 @@ export default function AboutPage() {
                   whileTap={{ scale: 0.95 }}
                 className="inline-flex items-center justify-center gap-3 bg-isano-gold hover:bg-isano-gold-dark text-isano-blue font-bold px-10 py-5 rounded-2xl transition-all duration-300 shadow-2xl text-lg"
                 >
-                <MessageCircle size={24} />
+                <Mail size={24} />
                 Contact Us
                 </motion.a>
                 <motion.a

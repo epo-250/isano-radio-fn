@@ -13,7 +13,6 @@ import {
   CheckCircle,
   ArrowRight,
   Instagram,
-  MessageCircle,
   Facebook,
   Youtube,
   Waves,
@@ -22,6 +21,20 @@ import {
   Clock,
   Sparkles
 } from "lucide-react";
+
+// Custom X (Twitter) Icon Component
+const XIcon = ({ className, size = 24 }: { className?: string; size?: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={className}
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+  </svg>
+);
 
 export default function AboutPage() {
   return (
@@ -312,9 +325,9 @@ export default function AboutPage() {
               
               <div className="space-y-4">
                 {[
-                  { platform: "Instagram", handle: "@isanoradio92.0", icon: Instagram, color: "from-pink-500 to-purple-500" },
-                  { platform: "TikTok", handle: "@isanoradio92.0", icon: Music, color: "from-black to-gray-800" },
-                  { platform: "X (Twitter)", handle: "@isanoradio106_7", icon: MessageCircle, color: "from-gray-800 to-black" },
+                  { platform: "Instagram", handle: "@isano_radio_92.0fm", icon: Instagram, color: "from-pink-500 to-purple-500" },
+                  { platform: "TikTok", handle: "@isano.radio.92.0", icon: Music, color: "from-black to-gray-800" },
+                  { platform: "X (Twitter)", handle: "@isano_radio", icon: XIcon, color: "from-gray-800 to-black" },
                   { platform: "Facebook", handle: "Isano Radio 92.0", icon: Facebook, color: "from-blue-600 to-blue-700" },
                   { platform: "YouTube", handle: "@isanoradio92.0fm", icon: Youtube, color: "from-red-500 to-red-600" }
                 ].map((social, index) => (

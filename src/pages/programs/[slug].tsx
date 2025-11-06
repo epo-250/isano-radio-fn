@@ -79,8 +79,8 @@ export default function ShowPage({ program, presenters }: ShowPageProps) {
         <meta name="twitter:description" content={seoData.description} />
         <meta name="twitter:image" content={seoData.image.startsWith('http') ? seoData.image : `https://isanoradiofm.com${seoData.image}`} />
         <meta name="twitter:image:alt" content={seoData.title} />
-        <meta name="twitter:site" content="@isanoradio106_7" />
-        <meta name="twitter:creator" content="@isanoradio106_7" />
+        <meta name="twitter:site" content="@isano_radio" />
+        <meta name="twitter:creator" content="@isano_radio" />
         
         {/* Article specific */}
         {seoData.section && <meta property="article:section" content={seoData.section} />}

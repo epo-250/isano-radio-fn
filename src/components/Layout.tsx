@@ -68,11 +68,11 @@ export default function Layout({
           contactType: "Customer Service",
         }}
         sameAs={[
-          "https://www.facebook.com/profile.php?id=61577873453646",
-          "https://x.com/isanoradio106_7",
-          "https://www.instagram.com/isanoradio92.0",
+          "https://www.facebook.com/profile.php?id=100027588381533",
+          "https://x.com/isano_radio",
+          "https://www.instagram.com/isano_radio_92.0fm/",
           "https://www.youtube.com/@isanoradio92.0fm",
-          "https://www.tiktok.com/@isanoradio92.0"
+          "https://www.tiktok.com/@isano.radio.92.0"
         ]}
         broadcastFrequency="FM 92.0"
         broadcastChannel="92.0 FM"

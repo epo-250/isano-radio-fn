@@ -49,7 +49,7 @@ const HomeHero: React.FC<HomeHeroProps> = ({ featuredPrograms }) => {
       <section className="relative bg-black text-white h-[90vh] flex items-center justify-center">
           <div className="text-center">
           <h1 className="text-6xl font-bold mb-4">ISANO RADIO 92.0 FM</h1>
-          <p className="text-2xl text-gray-400">Rwanda&apos;s Voice</p>
+          <p className="text-2xl text-gray-400">Your Voice, Our Bridge</p>
         </div>
       </section>
     );

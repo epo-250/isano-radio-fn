@@ -9,6 +9,7 @@ interface AudioContextType {
   isMuted: boolean;
   isStreamAvailable: boolean;
   currentStreamUrl: string | null;
+  nowPlaying: { title?: string | null; artist?: string | null } | null;
   play: () => Promise<void>;
   pause: () => void;
   togglePlay: () => Promise<void>;
@@ -36,12 +37,40 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
   const [error, setError] = useState<string | null>(null);
   const [volume, setVolumeState] = useState(50);
   const [isMuted, setIsMuted] = useState(false);
+  const [nowPlaying, setNowPlaying] = useState<{ title?: string | null; artist?: string | null } | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   // Get stream data from WebSocket
   const { radioStatus } = useWebSocket();
   const isStreamAvailable = radioStatus?.isStreamAvailable || false;
   const currentStreamUrl = radioStatus?.streamUrl || null;
+
+  // Update nowPlaying from WebSocket
+  useEffect(() => {
+    if (radioStatus?.nowPlaying) {
+      // Clean and validate the data
+      const title = radioStatus.nowPlaying.title && typeof radioStatus.nowPlaying.title === 'string'
+        ? radioStatus.nowPlaying.title.trim()
+        : null;
+      const artist = radioStatus.nowPlaying.artist && typeof radioStatus.nowPlaying.artist === 'string'
+        ? radioStatus.nowPlaying.artist.trim()
+        : null;
+
+      // Only set if at least one field has content
+      if (title || artist) {
+        setNowPlaying({
+          title: title && title.length > 0 ? title : null,
+          artist: artist && artist.length > 0 ? artist : null,
+        });
+      } else {
+        // Clear if both are empty/null
+        setNowPlaying(null);
+      }
+    } else {
+      // Clear when radioStatus.nowPlaying is null/undefined
+      setNowPlaying(null);
+    }
+  }, [radioStatus?.nowPlaying]);
 
 
   // Update stream URL when WebSocket data changes
@@ -133,6 +162,7 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
       isMuted, 
       isStreamAvailable, 
       currentStreamUrl,
+      nowPlaying,
       play, 
       pause, 
       togglePlay, 
@@ -150,6 +180,11 @@ export const AudioProvider: React.FC<AudioProviderProps> = ({ children }) => {
         }}
         onLoadStart={() => setIsLoading(true)}
         onCanPlay={() => setIsLoading(false)}
+        onLoadedMetadata={() => {
+          // Try to extract metadata from the audio element
+          // Audio element is ready
+          // Metadata extraction is handled via WebSocket now
+        }}
       />
       {children}
     </AudioContext.Provider>

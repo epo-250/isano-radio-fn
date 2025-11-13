@@ -57,7 +57,7 @@ export default function Contact() {
       title: "On-Air Requests & Dedications",
       description: "Send shoutouts, dedicate songs, or request your favorite tracks during live shows",
       email: "requests@isanoradio.rw",
-      phone: "+250788486744",
+      phone: "+250796911995",
       icon: Headphones,
       gradient: "from-isano-gold to-isano-gold-dark"
     },
@@ -102,7 +102,7 @@ export default function Contact() {
     },
     {
       q: "Where can I listen to Isano Radio?",
-      a: "Tune to 92.0 FM across Rwanda, stream live on our website, or download our mobile app, radio garden app, We're available 24/7 wherever you are."
+      a: "Tune to 92.0 FM across Rwanda, stream live on our website, or download our mobile app, Radio Garden app, We're available 24/7 wherever you are."
     },
   ];
 

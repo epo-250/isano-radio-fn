@@ -46,6 +46,11 @@ interface RadioStatus {
   isStreamAvailable: boolean;
   streamUrl: string;
   timestamp: string;
+  nowPlaying?: {
+    title?: string;
+    artist?: string;
+    album?: string;
+  } | null;
 }
 
 interface WebSocketContextType {
@@ -109,6 +114,17 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ children }
               setRadioStatus(status);
               setIsRadioStatusLoading(false);
               setError(null);
+            });
+
+            // Listen for now playing updates (song/artist information)
+            newSocket.on('now-playing-update', (nowPlaying: { title?: string; artist?: string; album?: string }) => {
+              setRadioStatus((prevStatus) => {
+                if (!prevStatus) return prevStatus;
+                return {
+                  ...prevStatus,
+                  nowPlaying: nowPlaying || null,
+                };
+              });
             });
 
     setSocket(newSocket);

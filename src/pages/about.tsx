@@ -47,7 +47,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-isano-blue-dark via-isano-blue to-isano-blue-dark">
+      <section className="relative min-h-[35vh] sm:min-h-[40vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-isano-blue-dark via-isano-blue to-isano-blue-dark py-12 sm:py-16">
         {/* Animated Background Elements */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-20 left-20 w-96 h-96 bg-isano-gold rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
@@ -59,30 +59,30 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="space-y-8"
+            className="space-y-3 sm:space-y-4"
           >
             {/* Frequency Badge */}
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
-              className="inline-flex items-center gap-3 bg-white/5 backdrop-blur-xl rounded-full px-8 py-4 border border-white/20 shadow-2xl"
+              className="inline-flex items-center gap-2 sm:gap-3 bg-white/5 backdrop-blur-xl rounded-full px-5 sm:px-6 py-2 sm:py-3 border border-white/20 shadow-2xl"
             >
-              <Signal className="text-isano-gold animate-pulse" size={24} />
-              <span className="text-white text-2xl font-bold tracking-wider">
+              <Signal className="text-isano-gold animate-pulse" size={18} />
+              <span className="text-white text-lg sm:text-xl font-bold tracking-wider">
                 92.0 FM
               </span>
             </motion.div>
 
-            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black text-white leading-tight">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
               About Us
             </h1>
 
-            <div className="space-y-4">
-              <p className="text-2xl sm:text-3xl text-isano-gold font-bold tracking-wide">
+            <div className="space-y-1 sm:space-y-2">
+              <p className="text-lg sm:text-xl lg:text-2xl text-isano-gold font-bold tracking-wide">
                 ISANO RADIO
               </p>
-              <p className="text-xl sm:text-2xl text-blue-200 max-w-3xl mx-auto leading-relaxed">
+              <p className="text-base sm:text-lg lg:text-xl text-blue-200 max-w-3xl mx-auto leading-relaxed">
                 The Pulse of Rwanda&apos;s Entertainment Scene
               </p>
             </div>
@@ -91,9 +91,9 @@ export default function AboutPage() {
             <motion.div
               animate={{ y: [0, 10, 0] }}
               transition={{ repeat: Infinity, duration: 2 }}
-              className="pt-12"
+              className="pt-4 sm:pt-6"
             >
-              <Waves className="text-white/50 mx-auto" size={32} />
+              <Waves className="text-white/50 mx-auto" size={24} />
             </motion.div>
           </motion.div>
         </div>

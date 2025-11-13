@@ -14,9 +14,9 @@ type SEOProps = {
 };
 
 export default function SEO({
-  title = "Isano Radio - Your Voice, Your Music, Your Community",
+  title = "Isano Radio - Your Voice, Our Bridge",
   description = "Isano Radio brings you the best in music, news, and community content. Listen live, discover new artists, and stay connected with your community through our diverse programming.",
-  url = "https://isanoradiofm.com",
+  url = "https://isanoradio.rw",
   image = "/images/footer-logo.png",
   type = "website",
   publishedTime,

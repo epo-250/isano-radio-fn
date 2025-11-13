@@ -64,8 +64,8 @@ export default function ShowPage({ program, presenters }: ShowPageProps) {
         <meta property="og:url" content={seoData.url} />
         <meta property="og:title" content={seoData.title} />
         <meta property="og:description" content={seoData.description} />
-        <meta property="og:image" content={seoData.image.startsWith('http') ? seoData.image : `https://isanoradiofm.com${seoData.image}`} />
-        <meta property="og:image:secure_url" content={seoData.image.startsWith('http') ? seoData.image : `https://isanoradiofm.com${seoData.image}`} />
+        <meta property="og:image" content={seoData.image.startsWith('http') ? seoData.image : `https://isanoradio.rw${seoData.image}`} />
+        <meta property="og:image:secure_url" content={seoData.image.startsWith('http') ? seoData.image : `https://isanoradio.rw${seoData.image}`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={seoData.title} />
@@ -77,7 +77,7 @@ export default function ShowPage({ program, presenters }: ShowPageProps) {
         <meta name="twitter:url" content={seoData.url} />
         <meta name="twitter:title" content={seoData.title} />
         <meta name="twitter:description" content={seoData.description} />
-        <meta name="twitter:image" content={seoData.image.startsWith('http') ? seoData.image : `https://isanoradiofm.com${seoData.image}`} />
+        <meta name="twitter:image" content={seoData.image.startsWith('http') ? seoData.image : `https://isanoradio.rw${seoData.image}`} />
         <meta name="twitter:image:alt" content={seoData.title} />
         <meta name="twitter:site" content="@isano_radio" />
         <meta name="twitter:creator" content="@isano_radio" />

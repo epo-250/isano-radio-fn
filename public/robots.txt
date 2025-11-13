@@ -3,4 +3,4 @@ Disallow: /api/
 Allow: /favicon.ico
 Allow: /icons/
 
-Sitemap: https://isanoradiofm.com/sitemap.xml 
+Sitemap: https://isanoradio.rw/sitemap.xml 

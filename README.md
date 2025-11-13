@@ -176,7 +176,7 @@ The live radio player in the header can be integrated with:
 ## 📞 Contact Information
 
 For questions about the website or radio station:
-- **Email**: info@isanoradiofm.com
+- **Email**: info@isanoradio.rw
 - **Phone**: (+250) 784 811 494
 - **Address**: 123 Radio Street, Your City, ST 12345
 

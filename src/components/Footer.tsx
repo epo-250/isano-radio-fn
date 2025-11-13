@@ -161,13 +161,13 @@ const Footer: React.FC<FooterProps> = ({ logos = [] }) => {
                     </Link>
                     
                     <Link 
-                      href="mailto:info@isanoradiofm.com"
+                      href="mailto:info@isanoradio.rw"
                       className="flex items-center gap-3 text-gray-600 hover:text-isano-blue transition-colors"
                     >
                       <div className="w-10 h-10 rounded-lg bg-isano-blue/10 flex items-center justify-center flex-shrink-0">
                         <Mail size={18} className="text-isano-blue" />
                       </div>
-                      <span className="text-sm font-medium">info@isanoradiofm.com</span>
+                      <span className="text-sm font-medium">info@isanoradio.rw</span>
                     </Link>
                     
                     <Link 

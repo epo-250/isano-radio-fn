@@ -54,7 +54,7 @@ export default function Layout({
       <RadioStationSchema
         name="Isano Radio 92.0 FM"
         description="Rwanda's Original Voice of Isano Culture. Broadcasting 24/7 from Gisenyi across Rwandan territory, fusing local flavor with global energy for an unmistakably isano media experience."
-        url="https://isanoradiofm.com"
+        url="https://isanoradio.rw"
         logo="/icons/isano-radio-logo.png"
         address={{
           streetAddress: "Radio broadcaster",

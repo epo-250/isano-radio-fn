@@ -29,7 +29,7 @@ const BrandingSection: React.FC = () => {
               </h1>
 
               <p className="text-xl lg:text-2xl text-blue-100 mb-8 leading-relaxed">
-                Rwanda&apos;s premier radio station bringing you the best in music, news, and community content 24/7 from Kigali.
+                Rwanda&apos;s premier radio station bringing you the best in music, news, and community content 24/7 from Gisenyi.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">

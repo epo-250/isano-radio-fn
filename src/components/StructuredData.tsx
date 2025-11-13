@@ -156,7 +156,7 @@ export const BreadcrumbSchema: React.FC<BreadcrumbSchemaProps> = ({ items }) => 
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: `https://isanoradiofm.com${item.url}`,
+      item: `https://isanoradio.rw${item.url}`,
     })),
   };
 
@@ -175,16 +175,16 @@ export const WebsiteSchema: React.FC = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Isano Radio",
-    url: "https://isanoradiofm.com",
+    url: "https://isanoradio.rw",
     description: "Isano Radio brings you the best in music, news, and community content. Listen live and discover new artists.",
     publisher: {
       "@type": "Organization",
       name: "Isano Radio",
-      url: "https://isanoradiofm.com",
+      url: "https://isanoradio.rw",
     },
     potentialAction: {
       "@type": "SearchAction",
-      target: "https://isanoradiofm.com/search?q={search_term_string}",
+      target: "https://isanoradio.rw/search?q={search_term_string}",
       "query-input": "required name=search_term_string",
     },
   };
@@ -212,12 +212,12 @@ export const TeamMemberSchema: React.FC<TeamMemberSchemaProps> = ({
     name,
     jobTitle,
     description,
-    image: `https://isanoradiofm.com${image}`,
-    url: `https://isanoradiofm.com${url}`,
+    image: `https://isanoradio.rw${image}`,
+    url: `https://isanoradio.rw${url}`,
     worksFor: {
       "@type": "Organization",
       name: "Isano Radio",
-      url: "https://isanoradiofm.com",
+      url: "https://isanoradio.rw",
     },
     knowsAbout: ["Radio Broadcasting", "Music", "Entertainment", "Media"],
   };
@@ -238,11 +238,11 @@ export const ContactPageSchema: React.FC = () => {
     "@type": "ContactPage",
     name: "Contact Isano Radio",
     description: "Get in touch with Isano Radio for advertising, partnerships, or general inquiries.",
-    url: "https://isanoradiofm.com/contact",
+    url: "https://isanoradio.rw/contact",
     mainEntity: {
       "@type": "Organization",
       name: "Isano Radio",
-      url: "https://isanoradiofm.com",
+      url: "https://isanoradio.rw",
       contactPoint: [
         {
           "@type": "ContactPoint",
@@ -253,7 +253,7 @@ export const ContactPageSchema: React.FC = () => {
         },
         {
           "@type": "ContactPoint",
-          email: "info@isanoradiofm.com",
+          email: "info@isanoradio.rw",
           contactType: "customer service",
           areaServed: "Rwanda",
           availableLanguage: "English",
@@ -292,7 +292,7 @@ export const AdvertisePageSchema: React.FC = () => {
     "@type": "WebPage",
     name: "Advertise on Isano Radio",
     description: "Reach your target audience with advertising opportunities on Isano Radio. Get your message heard by our engaged community.",
-    url: "https://isanoradiofm.com/advertise",
+    url: "https://isanoradio.rw/advertise",
     mainEntity: {
       "@type": "Service",
       name: "Radio Advertising",
@@ -300,7 +300,7 @@ export const AdvertisePageSchema: React.FC = () => {
       provider: {
         "@type": "Organization",
         name: "Isano Radio",
-        url: "https://isanoradiofm.com",
+        url: "https://isanoradio.rw",
       },
       areaServed: "Rwanda",
       serviceType: "Radio Advertising",

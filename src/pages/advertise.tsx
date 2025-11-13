@@ -128,7 +128,7 @@ const AdvertisePage: React.FC = () => {
     {
       icon: MapPin,
       title: "Hyper-Local Targeting",
-      description: "Connect with Kigali residents and surrounding communities effectively.",
+      description: "Connect with Gisenyi residents and surrounding communities effectively.",
       color: "text-red-600"
     },
     {
@@ -209,11 +209,11 @@ const AdvertisePage: React.FC = () => {
               <div className="flex flex-wrap gap-6 text-white/90">
                 <div className="flex items-center gap-2">
                   <Phone className="w-4 h-4" />
-                  <span className="text-sm">+250 784 811 494</span>
+                  <span className="text-sm">+250 788 486 744</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Mail className="w-4 h-4" />
-                  <span className="text-sm">ads@isanoradiofm.com</span>
+                  <span className="text-sm">info@isanoradio.rw</span>
                 </div>
             </div>
           </motion.div>
@@ -561,13 +561,13 @@ const AdvertisePage: React.FC = () => {
           >
             <p className="text-white mb-6">Prefer to talk directly? We&apos;d love to hear from you!</p>
             <div className="flex flex-wrap justify-center gap-6 text-white">
-              <a href="tel:+250784811494" className="flex items-center gap-2 hover:text-isano-gold transition-colors">
+              <a href="tel:+250788486744" className="flex items-center gap-2 hover:text-isano-gold transition-colors">
                 <Phone className="w-5 h-5" />
-                <span className="font-semibold">+250 784 811 494</span>
+                <span className="font-semibold">+250 788 486 744</span>
               </a>
-              <a href="mailto:ads@isanoradiofm.com" className="flex items-center gap-2 hover:text-isano-gold transition-colors">
+              <a href="mailto:info@isanoradio.rw" className="flex items-center gap-2 hover:text-isano-gold transition-colors">
                 <Mail className="w-5 h-5" />
-                <span className="font-semibold">ads@isanoradiofm.com</span>
+                <span className="font-semibold">info@isanoradio.rw</span>
               </a>
             </div>
           </motion.div>

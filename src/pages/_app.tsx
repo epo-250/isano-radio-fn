@@ -150,7 +150,7 @@ function MyApp({ Component, pageProps }: AppProps) {
             rel="icon"
             type="image/png"
             sizes="32x32"
-            href="/icons/favicon-32x32.png"
+            href="/icons/favicon-32x32-new.png"
           />
           <link
             rel="icon"
